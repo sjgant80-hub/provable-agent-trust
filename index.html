@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Provable Agent Trust: five live products that prove what AI agents did</title>
+<meta name="description" content="Five live, gated products that record, identify, bound, recover and audit AI agents, with every failure and limit left on the page. Pick the ones you need, re-run each yourself, read the red list first.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+.links.left{justify-content:flex-start;margin-top:28px}
+.pipe{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.pipe li{position:relative;border:1px solid var(--line);border-radius:16px;padding:18px 16px 16px;background:linear-gradient(180deg,var(--panel),#050c15);transition:.2s ease}
+.pipe li:not(:last-child)::after{content:"\2192";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--cyan);font:700 18px var(--mono)}
+.pipe li.on{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan-dim),0 20px 50px -30px var(--cyan)}
+.pipe .st{font:500 11px/1.3 var(--mono);letter-spacing:.14em;color:var(--cyan)}
+.pipe .q{display:block;margin:8px 0 10px;color:var(--soft);font-size:14px;line-height:1.45}
+.pipe b{font-family:var(--display);font-weight:500;font-size:17px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 12px}
+.tbl th,.tbl td{border-top:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;color:var(--soft)}
+.tbl th{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tbl td b{color:var(--ink)}
+.card-tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.card-gate{font:700 13px var(--mono);color:var(--cyan);margin-top:14px}
+.card-gate span{color:var(--muted);font-weight:500}
+.act .who{font-size:13px;color:var(--muted);margin-top:10px;flex:0}
+.act details.honest{margin:16px 0 0;max-width:none}
+.act .btn{margin-top:14px;align-self:flex-start;white-space:normal}
+.need{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line2);font-size:14.5px;color:var(--soft);cursor:pointer;text-transform:none;letter-spacing:0;font-family:var(--sans);font-weight:400}
+.need:first-child{border-top:none}
+.need input{min-height:0;margin-top:3px;width:18px;height:18px;accent-color:var(--cyan);flex:none}
+.rec ul{margin:8px 0 0;padding-left:18px}
+.rec li{margin:6px 0}
+.rec .lim{color:var(--soft);font:400 13px/1.5 var(--sans)}
+.rec a{color:var(--cyan)}
+.drift span.ok{color:var(--cyan)}.drift span.no{color:var(--red)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.walk td:first-child{white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 56px;border:1px solid var(--line2);border-radius:14px;background:#040b13;color:var(--soft);font-size:15px;line-height:1.55}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:12px;font:700 20px var(--mono);color:var(--cyan)}
+.steps li b{color:var(--ink)}
+@media(max-width:900px){.pipe{grid-template-columns:1fr;gap:30px}.pipe li:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-27px;transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this page's own five claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Provable Agent Trust</p>
+    <h1>Prove what your AI agents did, <em>and show the red.</em></h1>
+    <p class="sub">Five live products that record an agent, prove who it is and what it may do, honour data rights, survive a supplier failing, and let outsiders audit it. Every failure is left on the page.</p>
+    <div class="cta"><a class="btn primary" href="#glass">Which do I need?</a><a class="btn ghost" href="#limits">Read the red list first</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">5 of 5 own claims passed · 0 failed and kept · point at a face</p>
+</header>
+
+<section class="pad" id="what">
+  <div class="wrap">
+    <p class="kline reveal">What it is</p>
+    <h2 class="claim reveal">One stack. <b>Five questions every agent must answer.</b></h2>
+    <p class="lede reveal">AI agents now spend money, handle personal data and decide things about people. When one goes wrong, "trust us" is not an answer. These five tools make each kind of trust something an outsider can re-check.</p>
+    <ol class="pipe reveal" id="pipe" aria-label="The five products as one pipeline">
+      <li data-id="ai-black-box"><span class="st">1 · RECORD</span><span class="q">What did the agent see, and why did it decide?</span><b>AI Black Box</b></li>
+      <li data-id="ai-sovereign-identity"><span class="st">2 · IDENTITY</span><span class="q">Who is it, and what was it allowed to do?</span><b>AI Sovereign Identity</b></li>
+      <li data-id="git-revert-for-ai"><span class="st">3 · DATA RIGHTS</span><span class="q">Can what it learned be reverted or erased?</span><b>AI Data Rights</b></li>
+      <li data-id="ai-continuity-engine"><span class="st">4 · CONTINUITY</span><span class="q">What happens when its provider disappears?</span><b>AI Continuity Engine</b></li>
+      <li data-id="ai-public-interest-auditor"><span class="st">5 · AUDIT</span><span class="q">Did it keep its promises, as judged by outsiders?</span><b>AI Public Interest Auditor</b></li>
+    </ol>
+    <p class="lede reveal"><b>Read this before you buy anything.</b> The five are separate products. Each works alone. They do not yet pass records to each other: joining them is integration work, set out below, not something already shipped.</p>
+  </div>
+</section>
+
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Three steps. <b>None needs us.</b></h2>
+    <div class="acts reveal">
+      <div class="act lift"><span class="num">STEP 1</span><h3>Say what worries you</h3><p>Tick your worries in the box below. It names the products you need and the limits that come with them.</p><a class="go" href="#glass">Open the box →</a></div>
+      <div class="act lift"><span class="num">STEP 2</span><h3>Press the button on the product</h3><p>Each product can make its own sealed run again in your browser. Press it.</p><a class="go" href="#products">See the five →</a></div>
+      <div class="act lift"><span class="num">STEP 3</span><h3>Read the red list</h3><p>Before the brochure, read what each product does not do yet.</p><a class="go" href="#limits">Read the limits →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="products">
+  <div class="wrap">
+    <p class="kline reveal">The five products</p>
+    <h2 class="claim reveal">Live now. <b>Each one gated.</b></h2>
+    <div class="acts" id="cards"><div class="act lift reveal" id="card-ai-black-box"><span class="num">1 · RECORD</span><h3>AI Black Box</h3><p>A tamper-evident flight recorder for AI agents, with replay that finds which input caused a decision.</p><div class="card-gate">322/322 <span>planted bugs killed</span></div><div class="card-tags"><span class="tag cy" title="Every recorded decision carries all eight fields: 30 of 30 incidents.">B1 · pass</span><span class="tag cy" title="720 of 720 tamperings caught by the named check; a bare hash chain let 300 relinked edits through.">B2 · pass</span><span class="tag cy" title="The prompt rebuilt from the record matched 30 of 30; pinned replays made the recorded decision 58 of 60.">B3 · pass</span><span class="tag cy" title="Two models parted on 26 of 30 incidents, and the diff reproduced the other model&#39;s decision 30 of 30.">B4 · pass</span><span class="tag rd" title="Root cause: FAILED and kept red. The model approved only 3 of 30 incidents (the bar needed 10), and harmless inputs were blamed 5 of 21 times.">B5 · fail · kept</span></div><a class="btn primary" href="https://sjgant80-hub.github.io/ai-black-box/">Open the live product ↗</a><details class="honest"><summary>Who it is for, and its claims in full</summary><div class="in"><p><b>For</b> Risk and audit teams; Heads of AI who must explain an incident; Regulated firms that keep records of automated decisions.</p><p><b>B1</b> Every recorded decision carries all eight fields: 30 of 30 incidents.</p><p><b>B2</b> 720 of 720 tamperings caught by the named check; a bare hash chain let 300 relinked edits through.</p><p><b>B3</b> The prompt rebuilt from the record matched 30 of 30; pinned replays made the recorded decision 58 of 60.</p><p><b>B4</b> Two models parted on 26 of 30 incidents, and the diff reproduced the other model&#39;s decision 30 of 30.</p><p><b>B5</b> Root cause: FAILED and kept red. The model approved only 3 of 30 incidents (the bar needed 10), and harmless inputs were blamed 5 of 21 times.</p><p>Five simulated buyers read it; its page lists their gaps and what was done about each.</p></div></details><details class="honest"><summary>Its 4 limits</summary><div class="in"><p>Claim B5 (root-cause finding) failed and stays red: removing one input found the planted cause 3 of 3 times, but only 3 of 30 incidents could be ruled on, and harmless inputs were blamed 5 of 21 times (bar: at most 10%).</p><p>Replay is not bit-for-bit repeatable: pinned replays gave the recorded decision 58 of 60 times and the same words 51 of 60.</p><p>Its signature is a hash-based one-time scheme built from SHA-256 only. It is not a standard scheme and has had no independent review.</p><p>Every incident is invented, and no real-customer run has been made.</p></div></details></div><div class="act lift reveal" id="card-ai-sovereign-identity"><span class="num">2 · IDENTITY</span><h3>AI Sovereign Identity</h3><p>A signed identity for every agent, and authority that is enforced: what it may do alone, what needs a human, what is refused.</p><div class="card-gate">415/415 <span>planted bugs killed</span></div><div class="card-tags"><span class="tag cy" title="The recorded run (issue, ask, escalate, refuse, transfer, steal, revoke, audit, attack) is made again byte for byte in CI.">RUN · pass</span><span class="tag cy" title="33 attempts to break the ledger, each stopped at the check that names it.">RED · pass</span><span class="tag off" title="Its own recorded run predicts a limit and shows it: a cut-back ledger audits clean without an outside anchor, and is caught with one.">A6 · known limit</span></div><a class="btn primary" href="https://sjgant80-hub.github.io/ai-sovereign-identity/">Open the live product ↗</a><details class="honest"><summary>Who it is for, and its claims in full</summary><div class="in"><p><b>For</b> CISOs and security architects; Treasury and procurement leaders; Marketplaces that host other people&#39;s agents.</p><p><b>RUN</b> The recorded run (issue, ask, escalate, refuse, transfer, steal, revoke, audit, attack) is made again byte for byte in CI.</p><p><b>RED</b> 33 attempts to break the ledger, each stopped at the check that names it.</p><p><b>A6</b> Its own recorded run predicts a limit and shows it: a cut-back ledger audits clean without an outside anchor, and is caught with one.</p><p>Only 2 of 5 simulated readers came back; the rest did not finish.</p></div></details><details class="honest"><summary>Its 5 limits</summary><div class="in"><p>A ledger cut back to an earlier point still audits clean unless an outside anchor was published; the anchor is the point, and it is a practice to adopt, not something the code forces.</p><p>A stolen key has a head start: in its recorded run a thief got £340 in 2 approved actions before the key was reported.</p><p>Ed25519 is not post-quantum. This is accepted and written down, not hidden; a deployment must plan a move to a post-quantum signature.</p><p>No independent security review. The recorder is trusted for the clock. It governs only what is routed through it, covers one agent not a fleet, has no connector to any bank or marketplace, and has no erasure design for a chained ledger.</p><p>Buyer walkthrough: only 2 of 5 simulated readers came back (the machine ran out of memory), so nothing is claimed for the other three.</p></div></details></div><div class="act lift reveal" id="card-git-revert-for-ai"><span class="num">3 · DATA RIGHTS</span><h3>AI Data Rights</h3><p>Version control for what an agent has learned: revert it, name what an item influenced, and rebuild without a person&#39;s data.</p><div class="card-gate">394/394 <span>planted bugs killed</span></div><div class="card-tags"><span class="tag cy" title="Revert restores the exact prior state and all 40 held answers: 30 of 30 trials; the control changed 22 to 32 of 40.">C1 · pass</span><span class="tag cy" title="Attribution named the planted item exactly 30 of 30; items never seen named nothing.">A1 · pass</span><span class="tag gd" title="Erasure: built and sealed, but NOT RUN. It waits for the owner&#39;s written go. Nothing is claimed for it.">E1 · not run</span></div><a class="btn primary" href="https://sjgant80-hub.github.io/git-revert-for-ai/">Open the live product ↗</a><details class="honest"><summary>Who it is for, and its claims in full</summary><div class="in"><p><b>For</b> Data protection officers; Teams running agents that learn from customer data; Anyone who must honour a consent withdrawal or an erasure request.</p><p><b>C1</b> Revert restores the exact prior state and all 40 held answers: 30 of 30 trials; the control changed 22 to 32 of 40.</p><p><b>A1</b> Attribution named the planted item exactly 30 of 30; items never seen named nothing.</p><p><b>E1</b> Erasure: built and sealed, but NOT RUN. It waits for the owner&#39;s written go. Nothing is claimed for it.</p><p>Three simulated buyers read it twice; page-closable gaps were fixed, and the open ones are on its page.</p></div></details><details class="honest"><summary>Its 5 limits</summary><div class="in"><p>The erasure claim (E1) has not been run. It touches customer data, so its run waits for the owner. No erasure result exists yet.</p><p>Erasure reaches the repository only. Copies, source systems, provider logs and base model weights are outside it.</p><p>The ledger detects tampering but is unsigned, and nothing authenticates who reverts or erases.</p><p>The tombstone hash of a guessable name can be reversed by guessing. The advice is to use opaque ids; it is not enforced.</p><p>Nothing is tested on a real, non-additive model adapter or at scale, the suspicion detector is not measured, and there has been no independent re-run.</p></div></details></div><div class="act lift reveal" id="card-ai-continuity-engine"><span class="num">4 · CONTINUITY</span><h3>AI Continuity Engine</h3><p>A tested disaster-recovery plan for AI: a portable bundle, behavioural contracts, and a drill that names what gets worse when a provider vanishes.</p><div class="card-gate">441/441 <span>planted bugs killed</span></div><div class="card-tags"><span class="tag cy" title="1998 of 1998 single-field edits to the portable bundle were refused by the named check.">K1 · pass</span><span class="tag cy" title="Planted breaches of the 6 behavioural contracts found: 106 of 106, none extra.">K2 · pass</span><span class="tag cy" title="Five models compared on one suite with dated receipts; the incumbent re-run 13.7 hours later drifted on 0 tasks.">K3 · pass</span><span class="tag cy" title="Four provider-loss drills kept state; with every cloud provider gone, a local model served all tasks in 46.4 s.">K4 · pass</span></div><a class="btn primary" href="https://sjgant80-hub.github.io/ai-continuity-engine/">Open the live product ↗</a><details class="honest"><summary>Who it is for, and its claims in full</summary><div class="in"><p><b>For</b> COOs and heads of operations; CTOs worried about one AI supplier; Regulated firms with exit-plan duties.</p><p><b>K1</b> 1998 of 1998 single-field edits to the portable bundle were refused by the named check.</p><p><b>K2</b> Planted breaches of the 6 behavioural contracts found: 106 of 106, none extra.</p><p><b>K3</b> Five models compared on one suite with dated receipts; the incumbent re-run 13.7 hours later drifted on 0 tasks.</p><p><b>K4</b> Four provider-loss drills kept state; with every cloud provider gone, a local model served all tasks in 46.4 s.</p><p>Three simulated buyers walked it; their gaps were fixed before this suite was written.</p></div></details><details class="honest"><summary>Its 4 limits</summary><div class="in"><p>With every cloud provider gone, the local model serves all 24 tasks but 15 of 24 are worse, there are 12 contract breaks, and in-flight work that needs memory was right 0 of 3 times. This is continuity of service, not of quality.</p><p>No real-customer run has been made; it waits for the owner. All tasks are made up.</p><p>The signature is a textbook hash-based scheme, not a standard one; the demo key is public; there has been no independent review.</p><p>Two hosted providers were rate-limited, so none of their replies are on the tape; a third was too slow to meet the 30 s bar and was left out.</p></div></details></div><div class="act lift reveal" id="card-ai-public-interest-auditor"><span class="num">5 · AUDIT</span><h3>AI Public Interest Auditor</h3><p>An independent public register for AI in public services: were the promised savings delivered, how often is it wrong, and where does the same failure recur across departments?</p><div class="card-gate">456/456 <span>planted bugs killed</span></div><div class="card-tags"><span class="tag cy" title="Records validated, savings recomputed from the figures, rates pooled, tampering caught, patterns found: all pass on an invented public sector.">A1-A5 · pass</span><span class="tag cy" title="Never throws on hostile input: 0 throws in 39,000 calls. Its first sealed run FAILED this claim (102 throws), was fixed and resealed; both runs are kept.">A6 · pass</span></div><a class="btn primary" href="https://sjgant80-hub.github.io/ai-public-interest-auditor/">Open the live product ↗</a><details class="honest"><summary>Who it is for, and its claims in full</summary><div class="in"><p><b>For</b> Regulators and auditors; Public bodies that must show their AI works; Journalists and oversight committees.</p><p><b>A1-A5</b> Records validated, savings recomputed from the figures, rates pooled, tampering caught, patterns found: all pass on an invented public sector.</p><p><b>A6</b> Never throws on hostile input: 0 throws in 39,000 calls. Its first sealed run FAILED this claim (102 throws), was fixed and resealed; both runs are kept.</p><p>2 of 3 simulated readers came back; the third timed out.</p></div></details><details class="honest"><summary>Its 4 limits</summary><div class="in"><p>Everything in it is invented: 18 systems, 6 public bodies, every figure. No real government data has been audited.</p><p>A history chain on its own catches only 22 of 57 rewrites, and 0 of the 26 that re-hash. The published anchors are what catch the rest.</p><p>Its first sealed run failed claim A6 (102 throws in 39,000 hostile calls). It was fixed and resealed. The failed run is kept on its page.</p><p>Buyer walkthrough: 2 of 3 simulated readers came back; the third timed out, so nothing is claimed for it.</p></div></details></div></div>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Which do I need?</span><br><span class="b">Tick what is true.</span></h2>
+    <p class="sub2 reveal">Worked out by gated code in your browser. Nothing is sent anywhere.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Your worries</h3><p class="hint">Tick every one that applies to you.</p>
+      <div id="needs"><label class="need"><input type="checkbox" value="reconstruct"> <span>After an incident I must show what the agent saw and why it decided</span></label><label class="need"><input type="checkbox" value="authority"> <span>Agents spend money or act in our name, and I must prove what each was allowed to do</span></label><label class="need"><input type="checkbox" value="personal"> <span>Agents learn from personal data, and consent can be withdrawn</span></label><label class="need"><input type="checkbox" value="outage"> <span>If our AI provider vanished or changed terms, work must carry on</span></label><label class="need"><input type="checkbox" value="oversight"> <span>Outsiders (a regulator, the public, a board) must be able to check what AI promised</span></label></div>
+      <div class="row" style="margin-top:14px"><button id="recommend" class="btn primary" type="button">Show me</button></div>
+      <div class="out rec" id="recOut" aria-live="polite">Tick a worry, then press the button.</div>
+    </div>
+    <div class="glass reveal" style="text-align:left"><h3>Are these figures still true?</h3><p class="hint">Reads the five live product pages from your browser, and checks that the gate figure and the red this page quotes are still there.</p>
+      <div class="row"><button id="driftBtn" class="btn primary" type="button">Check the five live pages</button></div>
+      <div class="out drift" id="driftOut" aria-live="polite">Not checked yet. Press the button.</div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">What this page itself proves</p>
+    <h2 class="claim reveal">It adds <b>no claim</b> about the products. It carries them faithfully.</h2>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="now">5 of 5</span></div><div class="lab">products live, each with its own gate and its own sealed claims</div><a class="src" href="#products">receipt: the five product cards ↗</a></div><div class="stat reveal"><div class="n"><span class="now">2028/2028</span></div><div class="lab">planted bugs killed, added up across the five products’ own gates</div><a class="src" href="#products">receipt: each card links to its own gate ↗</a></div><div class="stat reveal"><div class="n"><span class="now">22</span></div><div class="lab">stated limits carried into this suite, with nothing dropped</div><a class="src" href="#limits">receipt: every limit, listed below ↗</a></div></div>
+    <details class="honest reveal" open><summary>The five claims, with their pass marks</summary><div class="in"><div class="stack" id="claimStack"><div class="srow "><div class="d">S1</div><div class="nm"><b>The registry is whole</b><span>5 of 5 products whole, in 5 stages</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">S2</div><div class="nm"><b>The right products are named</b><span>31 of 31 combinations name exactly the right products</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">S3</div><div class="nm"><b>Every red travels with its product</b><span>31 of 31 combinations carry every limit; the full suite carries 22 of 22</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">S4</div><div class="nm"><b>Gaps are named, not hidden</b><span>31 of 31 combinations account for all five stages; ticking nothing leaves 5 open</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">S5</div><div class="nm"><b>It never throws</b><span>0 throws in 18000 hostile calls</span><span class="tag cy">pass</span></div></div></div></div></details>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><p class="hint">Makes the whole run again here, from the code in this page, and compares it with the committed run.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Make the run again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+  </div>
+</section>
+
+<section class="pad" id="limits">
+  <div class="wrap">
+    <p class="kline reveal">Honest limits</p>
+    <h2 class="claim reveal">Every red, <b>carried forward.</b></h2>
+    <p class="lede reveal" id="limitSummary">22 stated limits across 5 products. 1 claim failed and is kept in red (the Black Box root-cause claim). 1 claim has not been run (Data Rights erasure). All buyer walkthroughs are simulated; 2 of the 5 came back incomplete.</p>
+    <details class="honest reveal" open><summary>All the stated limits, product by product</summary><div class="in" id="limitList"><p><b>AI Black Box</b> <a href="https://sjgant80-hub.github.io/ai-black-box/">live page ↗</a></p><p>Claim B5 (root-cause finding) failed and stays red: removing one input found the planted cause 3 of 3 times, but only 3 of 30 incidents could be ruled on, and harmless inputs were blamed 5 of 21 times (bar: at most 10%).</p><p>Replay is not bit-for-bit repeatable: pinned replays gave the recorded decision 58 of 60 times and the same words 51 of 60.</p><p>Its signature is a hash-based one-time scheme built from SHA-256 only. It is not a standard scheme and has had no independent review.</p><p>Every incident is invented, and no real-customer run has been made.</p><p><b>AI Sovereign Identity</b> <a href="https://sjgant80-hub.github.io/ai-sovereign-identity/">live page ↗</a></p><p>A ledger cut back to an earlier point still audits clean unless an outside anchor was published; the anchor is the point, and it is a practice to adopt, not something the code forces.</p><p>A stolen key has a head start: in its recorded run a thief got £340 in 2 approved actions before the key was reported.</p><p>Ed25519 is not post-quantum. This is accepted and written down, not hidden; a deployment must plan a move to a post-quantum signature.</p><p>No independent security review. The recorder is trusted for the clock. It governs only what is routed through it, covers one agent not a fleet, has no connector to any bank or marketplace, and has no erasure design for a chained ledger.</p><p>Buyer walkthrough: only 2 of 5 simulated readers came back (the machine ran out of memory), so nothing is claimed for the other three.</p><p><b>AI Data Rights</b> <a href="https://sjgant80-hub.github.io/git-revert-for-ai/">live page ↗</a></p><p>The erasure claim (E1) has not been run. It touches customer data, so its run waits for the owner. No erasure result exists yet.</p><p>Erasure reaches the repository only. Copies, source systems, provider logs and base model weights are outside it.</p><p>The ledger detects tampering but is unsigned, and nothing authenticates who reverts or erases.</p><p>The tombstone hash of a guessable name can be reversed by guessing. The advice is to use opaque ids; it is not enforced.</p><p>Nothing is tested on a real, non-additive model adapter or at scale, the suspicion detector is not measured, and there has been no independent re-run.</p><p><b>AI Continuity Engine</b> <a href="https://sjgant80-hub.github.io/ai-continuity-engine/">live page ↗</a></p><p>With every cloud provider gone, the local model serves all 24 tasks but 15 of 24 are worse, there are 12 contract breaks, and in-flight work that needs memory was right 0 of 3 times. This is continuity of service, not of quality.</p><p>No real-customer run has been made; it waits for the owner. All tasks are made up.</p><p>The signature is a textbook hash-based scheme, not a standard one; the demo key is public; there has been no independent review.</p><p>Two hosted providers were rate-limited, so none of their replies are on the tape; a third was too slow to meet the 30 s bar and was left out.</p><p><b>AI Public Interest Auditor</b> <a href="https://sjgant80-hub.github.io/ai-public-interest-auditor/">live page ↗</a></p><p>Everything in it is invented: 18 systems, 6 public bodies, every figure. No real government data has been audited.</p><p>A history chain on its own catches only 22 of 57 rewrites, and 0 of the 26 that re-hash. The published anchors are what catch the rest.</p><p>Its first sealed run failed claim A6 (102 throws in 39,000 hostile calls). It was fixed and resealed. The failed run is kept on its page.</p><p>Buyer walkthrough: 2 of 3 simulated readers came back; the third timed out, so nothing is claimed for it.</p></div></details>
+    <details class="honest reveal" open><summary>Limits of the suite itself</summary><div class="in">
+      <p><b>Not one runtime.</b> The five products do not call each other. Handing a record from one to the next is done by people today.</p>
+      <p><b>No real customer.</b> Every sealed run in all five uses invented data. No product has been run for a real customer, and none has had an independent security review.</p>
+      <p><b>Gates test code, not fitness.</b> A mutation gate shows the tests catch planted bugs in the code. It does not show a product is right for your problem.</p>
+      <p><b>Figures are copied.</b> Gate counts and verdicts here are copied from each product's own page on 14 December 2026. The button above checks they are still there; it cannot check they are true.</p>
+      <p><b>Simulated buyers.</b> The walkthrough below is scripted readers, not customers.</p>
+      <p><b>No certification.</b> No regulator has approved any of these products for any rule.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">One agent action, <b>five checks.</b></h2>
+    <p class="lede reveal">A made-up bank's payments agent is asked to pay a supplier £4,200. Each step is something that product's own recorded run does. The hand-offs between steps are done by people today.</p>
+    <ol class="steps reveal">
+      <li><b>Record.</b> Its inputs and answer go into a signed, hash-chained log. A cut-back log is caught only if its head was published outside.</li>
+      <li><b>Identity.</b> £4,200 is over its £500 solo limit but under the £5,000 manager tier, so it must ask a human.</li>
+      <li><b>Data rights.</b> A customer withdraws consent. The owner reverts what the agent learned, and a diff names the items it touched.</li>
+      <li><b>Continuity.</b> Its model provider goes down. The drilled plan moves the work to a fallback and names which tasks are now worse.</li>
+      <li><b>Audit.</b> An outsider re-runs the published figures and checks promised savings against measured ones.</li>
+      <li><b>Look back.</b> Step 1's record lets steps 3 and 5 be checked afterwards.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pad" id="blueprint">
+  <div class="wrap">
+    <p class="kline reveal">The blueprint</p>
+    <h2 class="claim reveal">Five organs, <b>one set of habits.</b></h2>
+    <p class="lede reveal">Each product is a public repository of small, pure kernels with no network, clock or random inside. The same habits run through all five.</p>
+    <details class="honest reveal" open><summary>The five organs and what they are made of</summary><div class="in">
+      <table class="tbl"><thead><tr><th>Organ</th><th>Main kernels</th><th>What an outsider can re-run</th></tr></thead><tbody>
+      <tr><td><b>Black Box</b></td><td>hash, one-time signatures from SHA-256, record, forensics, tamper, cost</td><td>The sealed run of 30 invented incidents, made again from a tape of model replies, byte for byte.</td></tr>
+      <tr><td><b>Sovereign Identity</b></td><td>did:key, signed messages, manifest, 12-stage authority, ledger, audit, exposure</td><td>The recorded run, 33 attacks on the ledger, and an in-browser check with real Ed25519 signatures.</td></tr>
+      <tr><td><b>Data Rights</b></td><td>learned-checkpoint, attribution, erasure, saving</td><td>The 30-trial revert and attribution runs, byte for byte. The erasure run is not made yet.</td></tr>
+      <tr><td><b>Continuity Engine</b></td><td>bundle, contracts, matrix, failover, exposure</td><td>The sealed run from a tape of replies, and a drill that names what gets worse.</td></tr>
+      <tr><td><b>Public Interest Auditor</b></td><td>record, savings, rates, history, patterns, tamper</td><td>The run on an invented public sector, with the failed first run kept beside the passing second.</td></tr>
+      <tr><td><b>Shared habits</b></td><td>SHA-256 everywhere, hash-chained ledgers, claims written down before the run</td><td>A seal that freezes the code, a mutation gate that must kill every planted bug, and CI that makes each run again.</td></tr>
+      </tbody></table>
+      <p>This suite page follows the same pattern in miniature: a registry of the five, a recommender, a limits carrier, a drift check and an estimator, all pure and all gated.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="adoption">
+  <div class="wrap">
+    <p class="kline reveal">Adoption</p>
+    <h2 class="claim reveal">Start with one. <b>Add the next when it earns it.</b></h2>
+    <ol class="steps reveal">
+      <li><b>Pick.</b> Use the box above to choose one product.</li>
+      <li><b>Pilot.</b> Run it beside one agent, on made-up data first.</li>
+      <li><b>Shadow.</b> Check real decisions without blocking anything.</li>
+      <li><b>Enforce, then extend.</b> Let it block, then add the next product.</li>
+    </ol>
+    <details class="honest reveal"><summary>How a bank rolls out the suite</summary><div class="in">
+      <p><b>First, Identity and Black Box.</b> Agents that move money are where an unbounded agent costs most. Bound what each may do alone, and record what it saw when it asked.</p>
+      <p><b>Next, Data Rights.</b> If agents learn from customer data, put their learned state under version control, so a consent withdrawal has a revert to point to. Run the erasure test before relying on erasure.</p>
+      <p><b>Then, Continuity.</b> Regulators ask financial firms for exit plans for critical suppliers. A tested drill is evidence for that plan. It is not the plan.</p>
+      <p><b>Last, an audit function.</b> The Auditor was built for public bodies. A bank's internal audit would use its register and savings check on its own AI programme, which is an adaptation that has not been made.</p>
+      <p><b>What you must supply.</b> The connectors from your agent platform to the recorder and the authority check. None exists for any bank system today.</p></div></details>
+    <details class="honest reveal"><summary>How a government body rolls out the suite</summary><div class="in">
+      <p><b>First, the register.</b> The Auditor's public register of AI systems, promised and measured savings, error and appeal rates is the part the public can read. Publish its anchors, or its history is easy to rewrite.</p>
+      <p><b>Next, the record.</b> The Black Box gives each decision about a citizen an evidence trail that an appeals process or an auditor can replay.</p>
+      <p><b>Then, rights and identity.</b> Data Rights for consent and erasure duties. Identity for the agents your officials delegate to.</p>
+      <p><b>Procurement note.</b> The Auditor's data is wholly invented today. Ask for a pilot on one real system, with the owner's written go-ahead.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="brochure">
+  <div class="wrap">
+    <p class="kline reveal">The brochure</p>
+    <h2 class="claim reveal">The case for the stack, <b>and against it.</b></h2>
+    <p class="lede reveal">Written for a buyer. Each part opens with one click. The limits are above, and repeated wherever a claim could be read too far.</p>
+
+    <details class="honest reveal"><summary>What each role gets</summary><div class="in">
+      <p><b>CEO.</b> One answer to "can we prove what our agents did?" in place of five vendor promises. Each claim can be re-run by an outsider, and the red parts are shown before a regulator finds them.</p>
+      <p><b>CFO.</b> Agents cannot spend past a tier without a human, every decision is recorded, and you can put your own figures into the estimator below. We set no price and no saving for you.</p>
+      <p><b>COO.</b> The Continuity Engine drills a provider loss before it happens and names which tasks get worse. It says plainly that a fallback model keeps work going, not always as well.</p>
+      <p><b>CISO.</b> Signed identity, enforced tiers, revocation, dated compromise, a tamper-evident log with an outside anchor, and an attack kit. Known limits: Ed25519 is not post-quantum, a stolen key has a head start, and no independent review exists.</p>
+      <p><b>DPO.</b> Revert an agent's learned state, name which learned items a person's data touched, and rebuild without them. The erasure test has not been run, and erasure reaches the repository only: copies and provider logs are outside it.</p>
+      <p><b>Regulator.</b> A way to ask for evidence an outsider can re-check: a register of systems, promised against measured savings, cross-department patterns, and a replayable record. All its sample data is invented today.</p>
+      <p><b>CTO.</b> MIT licence, plain JavaScript, no server to sign up for. Kernels are small pure functions, each file mutation-gated, and CI makes every sealed run again from committed code.</p></div></details>
+
+    <details class="honest reveal"><summary>Cost: your numbers, and what to compare against</summary><div class="in">
+      <p><b>No price is set here.</b> Price, support terms and data-processing terms are agreed per deployment with the supplier. The code is MIT licensed, so your cost is integration, running it and support.</p>
+      <p><b>What to compare.</b> What you pay now for logging, observability and vendor assurance (per-seat software, hosted logging on a cloud bill), plus the hours your teams spend reconstructing an agent incident.</p>
+      <p><b>The sums can come out negative.</b> If the cut you can defend is too small to cover what it costs you to run, the estimator shows a loss, in red. It does not round it away.</p>
+      <p><b>Why per-seat pricing is the wrong yardstick.</b> Governance cost follows the number of agents and incidents, not the number of people. Compare on that basis.</p></div>
+      <div class="glass" style="margin:0 20px 20px;text-align:left"><h3>Your own numbers</h3><p class="hint">Every figure is yours. The sums are done by gated code in this page, in whole pounds.</p>
+        <div class="nums">
+          <label>Incidents a year<input id="nIncidents" inputmode="numeric" autocomplete="off"></label>
+          <label>Hours to reconstruct one<input id="nHours" inputmode="numeric" autocomplete="off"></label>
+          <label>Cost of an hour, £<input id="nHourly" inputmode="numeric" autocomplete="off"></label>
+          <label>Cut you can defend, %<input id="nCut" inputmode="numeric" autocomplete="off"></label>
+          <label>Your yearly cost to run it, £<input id="nRun" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <div class="row"><button id="estimate" class="btn primary" type="button">Work it out</button><button id="example" class="btn ghost" type="button">Fill with made-up figures</button></div>
+        <p class="out" id="estOut" aria-live="polite">Enter your own figures, then press the button.</p></div></details>
+
+    <details class="honest reveal"><summary>Deployment as a suite</summary><div class="in">
+      <p><b>What you get.</b> Five public repositories. Each page runs in a browser and each kernel runs in Node. There is no shared service and no account.</p>
+      <p><b>What you build.</b> The calls from your agent platform to the recorder and the authority check, and the hand-offs between the five. This is engineering work in your stack.</p>
+      <p><b>What a shared evidence format would add.</b> One log that the recorder, the authority check and the auditor all read. It does not exist yet, and is the first integration worth paying for.</p>
+      <p><b>Order.</b> Use the adoption steps above. Do not start with all five.</p></div></details>
+
+    <details class="honest reveal"><summary>Security, data protection and compliance answers</summary><div class="in">
+      <p><b>Where does data go?</b> This page sends nothing anywhere: the recommender and the estimator run in your browser, and it loads no tracker. The drift check only reads the five public product pages.</p>
+      <p><b>What cryptography?</b> SHA-256 throughout. Ed25519 for identity. A hash-based one-time signature in the Black Box and the Continuity Engine, which is a textbook scheme and not a standard one. None has had an independent review. Ed25519 is not post-quantum.</p>
+      <p><b>What personal data was used?</b> None. Every sealed run uses invented people, banks and departments.</p>
+      <p><b>Which rules do they help with?</b> Pointers for your counsel, not claims: record-keeping and human oversight duties for high-risk AI under the EU AI Act, accountability and erasure under UK and EU GDPR, exit planning for financial firms under DORA, and public algorithm transparency registers. No product is certified for any of them.</p>
+      <p><b>Should we get it tested?</b> Yes, before relying on it. Commission an independent review of the product you pilot.</p></div></details>
+
+    <details class="honest reveal"><summary>Support and ownership</summary><div class="in">
+      <p><b>Who makes it.</b> Built by Kar and supplied by AI Native Solutions. MIT licence, holder Simon Gant. You may fork and run any of it yourself.</p>
+      <p><b>What exists today.</b> Public repositories and live pages. No support contract, service level or data-processing agreement exists yet.</p>
+      <p><b>Who to talk to.</b> To ask for a pilot or a conversation, start at <a href="https://www.ai-nativesolutions.com">ai-nativesolutions.com</a>. Questions about one product go to that product's repository.</p>
+      <p><b>Key-person risk.</b> One publisher builds all five. The MIT licence lets you keep running a fork if that publisher stops, but then support is yours.</p></div></details>
+
+    <details class="honest reveal"><summary>Risks, answered straight</summary><div class="in">
+      <p><b>Is it production-ready?</b> No. It is demo-ready and gated. No real-customer run exists for any of the five.</p>
+      <p><b>Has anything failed?</b> Yes, and it is shown. The Black Box's root-cause claim failed and stays red. The Auditor's first sealed run failed and was fixed and resealed. The Data Rights erasure claim is not run.</p>
+      <p><b>Do they work together?</b> Not automatically. See the limits above.</p>
+      <p><b>Is "provable" overselling?</b> It would be, if it meant "correct". It means: stated in advance, re-runnable by you, and shown when it fails.</p></div></details>
+
+    <details class="honest reveal"><summary>The case for the board</summary><div class="in">
+      <p><b>The risk.</b> Agents are being given money, data and authority faster than anyone can show what they did. Boards will be asked for proof.</p>
+      <p><b>The offer.</b> Not five finished products, but five that are cheap to try, open to inspect, re-runnable by someone outside, and honest about where they fall short.</p>
+      <p><b>The ask.</b> Approve a sandbox pilot of the one product that matches your biggest worry, on made-up data, judged on its own claims. Decide on the next after that.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="whitepaper">
+  <div class="wrap">
+    <p class="kline reveal">White paper</p>
+    <h2 class="claim reveal">Why "provable" <b>is the product.</b></h2>
+    <details class="honest reveal"><summary>Read the argument</summary><div class="in">
+      <p><b>The problem.</b> An organisation that lets an AI agent act must later answer five questions. What did it see and decide? Who was it, and what was it allowed to do? Can what it learned be undone? What happens if its supplier fails? Who outside the organisation has checked? Most answers today are a vendor's statement.</p>
+      <p><b>What proof means here.</b> Each product writes its claims and their pass marks down before it runs them, freezes its code with a hash seal, then makes one recorded run. CI makes that run again from the committed code and compares it byte for byte. The page re-derives every number in your browser.</p>
+      <p><b>Testing the tests.</b> A mutation gate plants bugs in each product's code, one at a time, and requires its tests to catch every one. Across the five, 2,028 planted bugs were all caught. This shows the tests have teeth. It does not show the product is right for your case.</p>
+      <p><b>Failure stays visible.</b> A claim that fails is kept in red, with its numbers. The Black Box failed its root-cause claim. The Auditor failed its first run on one claim, and both runs are kept. A product that shows its failures gives you a reason to believe its passes.</p>
+      <p><b>Five questions, five products.</b> Record, identity and authority, data rights, continuity, audit. Each answers one question and says what it leaves open.</p>
+      <p><b>What this is not.</b> It is not a certification, an insurance policy or a single system. It is five open tools whose claims you can check.</p>
+      <p><b>What comes next.</b> A shared evidence format so one record serves all five, real-customer pilots with the owner's written go-ahead, the erasure test, and independent review. Until those exist, treat every result as a result on invented data.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="walkthrough">
+  <div class="wrap">
+    <p class="kline reveal">Buyer walkthrough · simulated</p>
+    <h2 class="claim reveal">Six readers opened it cold. <b>This is what they found.</b></h2>
+    <p class="lede reveal">These are scripted readers, not customers. Each is a role with the questions that role asks first. The script reads the built page, follows every link and presses every button.</p>
+    <details class="honest reveal" open><summary>What each simulated reader asked, found and got fixed</summary><div class="in" id="walkBody">
+      <p><b>Simulated.</b> Scripted readers: a CEO, CFO, COO, CISO, DPO and regulator, with 34 questions between them. No customer took part, and no model played a reader (the local model was not running).</p>
+      <table class="tbl walk"><thead><tr><th>Round</th><th>Result</th><th>What was found, and what was done</th></tr></thead><tbody>
+      <tr><td><b>1 · cold read</b></td><td>32 of 34 answered</td><td>CEO: the page named the publisher but gave no way to reach it. CFO: nothing said that the estimator can show a loss. Both were gaps.</td></tr>
+      <tr><td><b>Fixed</b></td><td>2 changes</td><td>Added "Who to talk to", with a link, under Support and ownership. Added "The sums can come out negative" under Cost.</td></tr>
+      <tr><td><b>2 · cold read</b></td><td>34 of 34 answered</td><td>Every question has its answer on the page.</td></tr>
+      <tr><td><b>Links</b></td><td>6 of 6 return 200</td><td>The five product pages and the publisher's site, followed from the built page.</td></tr>
+      <tr><td><b>Buttons</b></td><td>all pressed</td><td>Pressed in a real browser: the recommender, the live-page check (5 of 5 reachable, each still quoting its figure and red), the estimator (a saving, a loss and an empty box), and the re-run (matches the committed run byte for byte). One gap: typing a comma, as in 1,000, was refused. It is now accepted.</td></tr>
+      </tbody></table>
+      <p><b>What stays open, by nature.</b> No price, because it is the supplier's to agree. No real-customer run. No shared runtime between the five. No independent review. The script checks the answer is on the page, not that it persuades. Real buyers may find gaps it cannot.</p>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Provable Agent Trust</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Verify or dissolve, shown.</div>
+  </div>
+</footer>
+<script type="module">
+// vendor/house/crystal.js, inlined byte for byte (imports read the scopes above; export removed)
+const CRYSTAL = (() => {
+// crystal.js — the house hero: a living crystal, drawn by one fragment shader. No library is fetched.
+//
+// It is a real solid, not a picture of one: a 32-faced gem (an icosahedron cut by a dodecahedron) that every pixel's
+// ray is intersected with exactly. Light is bent into the body, carried through it, turned back where it cannot leave
+// and bent out again, once for each of three colours, so the facets split light the way glass does. The body absorbs
+// as it carries; its edges burn; a slow lattice of light moves inside it.
+//
+// And it is bound to data. Each of the 32 faces holds a state the page gives it: dark, proven (cyan), sealing (gold,
+// breathing) or failed (red, kept). A page lights a face only for a receipt it has re-derived, so the crystal is the
+// record, not decoration. A face can be pointed at and pressed: the page is told which one.
+//
+//   mount(canvas, options) → { setFaces, setEnergy, setCentre, onHover, onPick, redraw, destroy, FACES }   or null
+// It decides nothing. With no WebGL the canvas is left as it is (the page's own background shows) and null is returned.
+
+const FACES = 32;
+const STATE = { dark: 0, proven: 1, sealing: 2, failed: 3 };
+const PHI = (1 + Math.sqrt(5)) / 2;
+const unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+// ten icosahedron normals, then six dodecahedron normals; each stands for a pair of opposite faces (i and i + 16)
+const NORMALS = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [1, 1, -1], [0, 1, PHI + 1], [0, -1, PHI + 1], [PHI + 1, 0, 1], [-PHI - 1, 0, 1], [1, PHI + 1, 0], [-1, PHI + 1, 0], [0, PHI, 1], [0, -PHI, 1], [1, 0, PHI], [-1, 0, PHI], [PHI, 1, 0], [-PHI, 1, 0]].map(unit);
+const R_ICOSA = 1.2, R_CUT = 1.37, CAMERA = 5.2, FOV = 0.8284;
+
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform mat3 uRot; uniform mat3 uInv; uniform vec3 uCen;
+uniform vec3 uN[16]; uniform float uR[16]; uniform float uState[32]; uniform float uEnergy; uniform float uHot;
+const vec3 CYAN = vec3(0.286, 0.910, 0.784); const vec3 GOLD = vec3(1.0, 0.812, 0.416); const vec3 RED = vec3(1.0, 0.42, 0.42);
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 tint(float s){ return s < 0.5 ? vec3(0.0) : s < 1.5 ? CYAN : s < 2.5 ? GOLD : RED; }
+// the solid: sixteen pairs of planes. Where a ray enters and leaves, through which faces, and how near an edge.
+bool solid(vec3 ro, vec3 rd, out float tN, out float tF, out vec3 nN, out vec3 nF, out float sN, out float sF, out float eN, out float eF, out float iN){
+  tN = -1e9; tF = 1e9; float tN2 = -1e9; float tF2 = 1e9; nN = vec3(0.0); nF = vec3(0.0); sN = 0.0; sF = 0.0; iN = -1.0;
+  for (int i = 0; i < 16; i++){
+    vec3 n = uN[i]; float dn = dot(rd, n); dn = abs(dn) < 1e-5 ? 1e-5 : dn; float po = dot(ro, n);
+    float tp = (uR[i] - po) / dn; float tm = (-uR[i] - po) / dn;
+    float ta; float tb; vec3 na; vec3 nb; float sa; float sb; float ia;
+    if (dn < 0.0) { ta = tp; na = n; sa = uState[i]; ia = float(i); tb = tm; nb = -n; sb = uState[i + 16]; }
+    else { ta = tm; na = -n; sa = uState[i + 16]; ia = float(i) + 16.0; tb = tp; nb = n; sb = uState[i]; }
+    if (ta > tN) { tN2 = tN; tN = ta; nN = na; sN = sa; iN = ia; } else if (ta > tN2) { tN2 = ta; }
+    if (tb < tF) { tF2 = tF; tF = tb; nF = nb; sF = sb; } else if (tb < tF2) { tF2 = tb; }
+  }
+  eN = tN - tN2; eF = tF2 - tF;
+  return tN < tF && tF > 0.0;
+}
+// what the crystal reflects and bends: a dark sea, three lamps, a horizon, slow bars of light
+vec3 world(vec3 d){
+  vec3 c = mix(vec3(0.0006, 0.003, 0.006), vec3(0.006, 0.028, 0.042), pow(clamp(d.y * 0.5 + 0.5, 0.0, 1.0), 1.5));
+  c += CYAN * 2.2 * pow(max(dot(d, normalize(vec3(0.6, 0.7, 0.4))), 0.0), 26.0);
+  c += vec3(0.6, 0.8, 1.0) * 1.3 * pow(max(dot(d, normalize(vec3(-0.7, 0.3, 0.5))), 0.0), 60.0);
+  c += GOLD * 0.55 * pow(max(dot(d, normalize(vec3(0.1, -0.8, 0.5))), 0.0), 28.0);
+  c += vec3(0.15, 0.5, 0.45) * exp(-abs(d.y) * 14.0) * 0.12;
+  float bars = smoothstep(0.9, 1.0, sin(d.x * 9.0 + d.z * 5.0 + uTime * 0.07) * 0.5 + 0.5);
+  return c + vec3(0.5, 0.9, 0.85) * bars * 0.22 * smoothstep(-0.2, 0.6, d.y);
+}
+// one colour of light through the body: bent in, carried, turned back once if it cannot leave, bent out
+vec3 through(vec3 p, vec3 rd, vec3 n, float ior, out float path, out float sX, out float eX){
+  vec3 d = refract(rd, n, 1.0 / ior); vec3 o = p - n * 0.003; vec3 leave = d; path = 0.0; sX = 0.0; eX = 1.0;
+  for (int b = 0; b < 2; b++){
+    float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+    solid(o, d, tN, tF, nN, nF, sN, sF, eN, eF, iN);
+    path += max(tF, 0.0);
+    if (b == 0) { sX = sF; eX = eF; }
+    vec3 r = refract(d, -nF, ior);
+    if (dot(r, r) > 0.0) { leave = r; break; }
+    vec3 q = o + d * tF; d = reflect(d, -nF); o = q - nF * 0.003; leave = d;
+  }
+  return leave;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 ro = vec3(0.0, 0.0, ${CAMERA.toFixed(1)}); vec3 rd = normalize(vec3(uv * ${FOV.toFixed(4)}, -1.0));
+  // the room: depth, a breath of light round the crystal, three drifts of dust
+  vec3 col = mix(vec3(0.0002, 0.0008, 0.0016), vec3(0.0016, 0.0042, 0.0085), exp(-length(uv - vec2(0.36, 0.3)) * 1.9));
+  float near = length(cross(rd, uCen - ro));
+  col += CYAN * 0.010 * uEnergy * exp(-near * near * 0.42);
+  for (int k = 0; k < 3; k++){
+    float sc = 14.0 + float(k) * 11.0; vec2 g = uv * sc + vec2(uTime * 0.010 * float(k + 1), uTime * 0.006);
+    vec2 id = floor(g); vec2 f = fract(g) - 0.5; float h = hash(id + float(k) * 17.0);
+    vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5; float tw = 0.5 + 0.5 * sin(uTime * (0.6 + h * 2.0) + h * 40.0);
+    col += vec3(0.56, 0.91, 0.85) * smoothstep(0.045, 0.0, length(f - o * 0.7)) * step(0.9, h) * tw * (0.22 - 0.05 * float(k));
+  }
+  vec3 lo = uInv * (ro - uCen); vec3 ld = uInv * rd;
+  float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+  if (solid(lo, ld, tN, tF, nN, nF, sN, sF, eN, eF, iN) && tN > 0.0){
+    vec3 p = lo + ld * tN; float facing = max(dot(-ld, nN), 0.0); float fres = pow(1.0 - facing, 3.0);
+    float pa; float sa; float ea; float pathG; float sX; float eX;
+    vec3 dr = through(p, ld, nN, 1.41, pa, sa, ea);
+    vec3 dg = through(p, ld, nN, 1.45, pathG, sX, eX);
+    vec3 db = through(p, ld, nN, 1.50, pa, sa, ea);
+    vec3 bent = vec3(world(uRot * dr).r, world(uRot * dg).g, world(uRot * db).b);
+    vec3 body = exp(-pathG * vec3(1.5, 0.38, 0.52) * 0.8);
+    vec3 c = mix(bent * body, world(uRot * reflect(ld, nN)), 0.06 + 0.9 * fres);
+    vec3 cN = tint(sN); vec3 cX = tint(sX);
+    float breath = (sN > 1.5 && sN < 2.5) ? 0.6 + 0.4 * sin(uTime * 1.8 + iN) : 1.0;
+    c += cN * (0.012 + 0.10 * fres) * breath * uEnergy;                 // a lit face glows from within
+    c += cX * 0.03 * body.g * uEnergy;                                  // the far side, seen through the body
+    float edge = exp(-eN * 90.0) + 0.35 * exp(-eX * 60.0) * body.g;      // edges burn
+    c += mix(vec3(0.16, 0.55, 0.48), cN, step(0.5, sN)) * edge * (0.35 + 0.45 * uEnergy);
+    vec3 mid = p + refract(ld, nN, 1.0 / 1.45) * pathG * 0.5;           // the lattice of light inside
+    c += CYAN * pow(noise(mid * 3.2 + vec3(0.0, uTime * 0.12, uTime * 0.05)), 3.0) * 0.05 * uEnergy;
+    c += vec3(0.5, 0.9, 0.85) * (1.0 - step(0.5, abs(iN - uHot))) * 0.07;         // the face under the pointer
+    col = c;
+  }
+  col *= 1.0 - 0.5 * pow(length(uv * vec2(0.75, 1.0)), 2.2);
+  col = 1.0 - exp(-col * 2.4);
+  col = pow(col, vec3(0.4545)); col = mix(col, col * col * (3.0 - 2.0 * col), 0.65) + (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.014;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const mul = (m, v) => [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
+// rot(yaw, pitch) → the turn of the crystal as a column-major 3×3, and its inverse (its transpose)
+function rot(yaw, pitch) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+  const m = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+  return { m, inv: [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]] };
+}
+// faceAt(u, v, aspect, turn, centre, cut) → the face (0…31) a ray through that point of the screen enters by, or -1.
+// u, v run 0…1 from the top left. The same sum the shader does, so the page and the picture agree on which face it is.
+function faceAt(u, v, aspect, turn, centre, cut) {
+  const x = (u - 0.5) * aspect * FOV, y = (0.5 - v) * FOV, l = Math.hypot(x, y, 1);
+  const rd = mul(turn.inv, [x / l, y / l, -1 / l]), ro = mul(turn.inv, [-centre[0], -centre[1], CAMERA - centre[2]]);
+  let tN = -1e9, tF = 1e9, face = -1;
+  for (let i = 0; i < 16; i++) {
+    const n = NORMALS[i], r = i < 10 ? R_ICOSA : cut;
+    let dn = rd[0] * n[0] + rd[1] * n[1] + rd[2] * n[2]; if (Math.abs(dn) < 1e-5) dn = 1e-5;
+    const po = ro[0] * n[0] + ro[1] * n[1] + ro[2] * n[2], tp = (r - po) / dn, tm = (-r - po) / dn;
+    const ta = dn < 0 ? tp : tm, tb = dn < 0 ? tm : tp;
+    if (ta > tN) { tN = ta; face = dn < 0 ? i : i + 16; }
+    if (tb < tF) tF = tb;
+  }
+  return tN < tF && tN > 0 ? face : -1;
+}
+
+function mount(canvas, options) {
+  const opt = options || {};
+  let gl = null;
+  try { gl = canvas && canvas.getContext ? canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null; } catch { gl = null; }
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(prog, n);
+  const u = { res: U('uRes'), time: U('uTime'), rot: U('uRot'), inv: U('uInv'), cen: U('uCen'), n: U('uN[0]'), r: U('uR[0]'), state: U('uState[0]'), energy: U('uEnergy'), hot: U('uHot') };
+  gl.uniform3fv(u.n, new Float32Array(NORMALS.flat()));
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { faces: new Float32Array(FACES), energy: opt.energy ?? 0.8, target: opt.energy ?? 0.8, centre: [0, 0, 0], yaw: 0.5, pitch: 0.18, vy: 0, vp: 0, drag: null, hot: -1, scale: 1, ms: 16, t: 0, last: 0, seen: true, raf: 0, dead: false, hover: null, pick: null, turn: rot(0.5, 0.18), cut: R_CUT };
+  const size = () => {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, d = Math.min(1.5, globalThis.devicePixelRatio || 1) * S.scale;
+    const W = Math.max(2, Math.round(w * d)), H = Math.max(2, Math.round(h * d));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    S.centre = typeof opt.centre === 'function' ? opt.centre(w, h) : [w > 820 ? 1.25 : 0, w > 820 ? 0 : 0.55, 0];
+  };
+  const draw = () => {
+    size();
+    S.turn = rot(S.yaw, S.pitch);
+    S.cut = R_CUT + 0.07 * Math.sin(S.t * 0.35);                        // the cut faces open and close: it breathes
+    const r = new Float32Array(16); for (let i = 0; i < 16; i++) r[i] = i < 10 ? R_ICOSA : S.cut;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform1f(u.time, S.t); gl.uniformMatrix3fv(u.rot, false, new Float32Array(S.turn.m)); gl.uniformMatrix3fv(u.inv, false, new Float32Array(S.turn.inv));
+    gl.uniform3f(u.cen, S.centre[0], S.centre[1], S.centre[2]); gl.uniform1fv(u.r, r); gl.uniform1fv(u.state, S.faces); gl.uniform1f(u.energy, S.energy); gl.uniform1f(u.hot, S.hot);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const frame = (now) => {
+    if (S.dead) return;
+    S.raf = requestAnimationFrame(frame);
+    if (!S.seen || (typeof document !== 'undefined' && document.hidden)) { S.last = now; return; }
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now;
+    S.ms += ((dt * 1000) - S.ms) * 0.08;
+    if (S.ms > 30 && S.scale > 0.45) S.scale *= 0.92; else if (S.ms < 14 && S.scale < 1) S.scale = Math.min(1, S.scale * 1.03);
+    if (!still) { S.t += dt; if (!S.drag) { S.yaw += dt * 0.16 + S.vy; S.pitch += (0.18 + 0.12 * Math.sin(S.t * 0.22) - S.pitch) * 0.02 + S.vp; S.vy *= 0.94; S.vp *= 0.94; } }
+    S.energy += (S.target - S.energy) * 0.04;
+    draw();
+  };
+  const where = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b.width / b.height]; };
+  const face = (e) => { const [x, y, asp] = where(e); return faceAt(x, y, asp, S.turn, S.centre, S.cut); };
+  const down = (e) => { S.drag = { x: e.clientX, y: e.clientY, moved: 0 }; };
+  const move = (e) => {
+    if (S.drag) { const dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; S.drag.x = e.clientX; S.drag.y = e.clientY; S.drag.moved += Math.abs(dx) + Math.abs(dy); S.yaw += dx * 0.006; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch + dy * 0.006)); S.vy = dx * 0.0006; S.vp = 0; if (still) draw(); return; }
+    const f = face(e); if (f !== S.hot) { S.hot = f; canvas.style.cursor = f >= 0 ? 'pointer' : 'grab'; if (S.hover) S.hover(f, e); if (still) draw(); }
+  };
+  const up = (e) => { const d = S.drag; S.drag = null; if (d && d.moved < 6 && S.pick) { const f = face(e); if (f >= 0) S.pick(f, e); } };
+  const leave = () => { S.drag = null; if (S.hot !== -1) { S.hot = -1; if (S.hover) S.hover(-1, null); if (still) draw(); } };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointerleave', leave);
+  canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y';
+  let io = null;
+  if (typeof IntersectionObserver === 'function') { io = new IntersectionObserver((es) => { for (const e of es) S.seen = e.isIntersecting; }); io.observe(canvas); }
+  const onSize = () => { if (still) draw(); };
+  if (typeof addEventListener === 'function') addEventListener('resize', onSize);
+  draw();
+  S.raf = requestAnimationFrame(frame);
+  return {
+    FACES,
+    setFaces(states) { for (let i = 0; i < FACES; i++) S.faces[i] = Number(states && states[i]) || 0; if (still) draw(); },
+    setEnergy(x) { S.target = Math.max(0, Math.min(1.4, Number(x) || 0)); },
+    setCentre(fn) { opt.centre = fn; if (still) draw(); },
+    onHover(fn) { S.hover = fn; }, onPick(fn) { S.pick = fn; },
+    redraw: draw,
+    destroy() { S.dead = true; cancelAnimationFrame(S.raf); if (io) io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave); if (typeof removeEventListener === 'function') removeEventListener('resize', onSize); },
+  };
+}
+return { FACES, STATE, NORMALS, rot, faceAt, mount };
+})();
+
+// vendor/house/house.js, inlined byte for byte (imports read the scopes above; export removed)
+const HOUSE = (() => {
+// house.js — the kit's motion: what makes a house page feel alive without saying anything untrue.
+//   reveal(root)          sections rise into place as they are reached
+//   light(root)           a soft light follows the pointer across cards
+//   count(el, text)       a receipt's number runs up to its value when first seen; the value written is exactly `text`
+//   bindScroll(crystal)   the crystal's light answers the scroll: brightest at the top, quieter as the page is read
+// Each is safe to call with nothing to act on, and does nothing where motion is not wanted.
+const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function reveal(root) {
+  const els = root && root.querySelectorAll ? [...root.querySelectorAll('.reveal')] : [];
+  if (typeof IntersectionObserver !== 'function' || still()) return;                 // nothing is hidden, so nothing needs showing
+  if (root.documentElement && root.documentElement.classList) root.documentElement.classList.add('js');   // only now may .reveal start hidden
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.14 });
+  for (const el of els) io.observe(el);
+}
+
+function light(root) {
+  if (!root || !root.addEventListener || still()) return;
+  root.addEventListener('pointermove', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('.act') : null;
+    if (!card) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - b.left}px`); card.style.setProperty('--my', `${e.clientY - b.top}px`);
+  });
+}
+
+// count(el, text): text is the final, true text of the number (for example "31.6%"). Only its digits move, and only
+// on the way in: when it stops, the element holds exactly `text`.
+function count(el, text) {
+  const final = String(text), m = final.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!el || !m || still() || typeof requestAnimationFrame !== 'function' || typeof IntersectionObserver !== 'function') { if (el) el.textContent = final; return; }
+  const to = Number(m[2]), places = (m[2].split('.')[1] || '').length;
+  el.textContent = final;
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), run = (now) => { const k = Math.min(1, (now - t0) / 900), ease = 1 - (1 - k) ** 3; el.textContent = k < 1 ? `${m[1]}${(to * ease).toFixed(places)}${m[3]}` : final; if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }, { threshold: 0.4 });
+  io.observe(el);
+}
+
+function bindScroll(crystal, base) {
+  if (!crystal || typeof addEventListener !== 'function') return;
+  const top = base ?? 1, set = () => crystal.setEnergy(top * Math.max(0.35, 1 - (globalThis.scrollY || 0) / ((globalThis.innerHeight || 800) * 1.2)));
+  addEventListener('scroll', set, { passive: true }); set();
+}
+return { reveal, light, count, bindScroll };
+})();
+
+// src/suite.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const SUITE = (() => {
+// suite.mjs — the five products of Provable Agent Trust as DATA, and the small pure functions that read it:
+//   recommend(needs)     which of the five a buyer needs for the worries they tick, in pipeline order, with the limits
+//                        of exactly those products carried along, the stages left uncovered, and pairings worth a look
+//   limitsFor(ids)       every limit (every red) of the named products, none dropped
+//   coverage(ids)        which of the five pipeline stages the named products cover, and which they leave open
+//   totals()             the suite's headline sums, worked out from the registry
+//   drift(id, text)      does a product's live page still say what this page quotes about it? (text = its page)
+//   estimate(inputs)     the buyer's own numbers: what their agent incidents cost now, what a cut would save, the net
+// Pure and total: no network, no clock, no random. Anything that is not understood is refused or ignored, never thrown.
+// The figures quoted for each product are copied from that product's own live page on 14 December 2026; drift() is how
+// the page checks they are still there. The suite adds NO claim of its own about a product.
+
+const STAGES = ['RECORD', 'IDENTITY', 'DATA RIGHTS', 'CONTINUITY', 'AUDIT'];
+
+const P = (o) => Object.freeze(o);
+const PRODUCTS = Object.freeze([
+  P({ id: 'ai-black-box', stage: 0, name: 'AI Black Box', url: 'https://sjgant80-hub.github.io/ai-black-box/', repo: 'sjgant80-hub/ai-black-box',
+    line: 'A tamper-evident flight recorder for AI agents, with replay that finds which input caused a decision.',
+    who: ['Risk and audit teams', 'Heads of AI who must explain an incident', 'Regulated firms that keep records of automated decisions'],
+    gate: { killed: 322, total: 322, files: 10 },
+    status: [
+      { id: 'B1', verdict: 'pass', text: 'Every recorded decision carries all eight fields: 30 of 30 incidents.' },
+      { id: 'B2', verdict: 'pass', text: '720 of 720 tamperings caught by the named check; a bare hash chain let 300 relinked edits through.' },
+      { id: 'B3', verdict: 'pass', text: 'The prompt rebuilt from the record matched 30 of 30; pinned replays made the recorded decision 58 of 60.' },
+      { id: 'B4', verdict: 'pass', text: 'Two models parted on 26 of 30 incidents, and the diff reproduced the other model\'s decision 30 of 30.' },
+      { id: 'B5', verdict: 'fail', text: 'Root cause: FAILED and kept red. The model approved only 3 of 30 incidents (the bar needed 10), and harmless inputs were blamed 5 of 21 times.' },
+    ],
+    reds: [
+      { id: 'bb-b5', text: 'Claim B5 (root-cause finding) failed and stays red: removing one input found the planted cause 3 of 3 times, but only 3 of 30 incidents could be ruled on, and harmless inputs were blamed 5 of 21 times (bar: at most 10%).' },
+      { id: 'bb-det', text: 'Replay is not bit-for-bit repeatable: pinned replays gave the recorded decision 58 of 60 times and the same words 51 of 60.' },
+      { id: 'bb-sig', text: 'Its signature is a hash-based one-time scheme built from SHA-256 only. It is not a standard scheme and has had no independent review.' },
+      { id: 'bb-real', text: 'Every incident is invented, and no real-customer run has been made.' },
+    ],
+    probes: { gate: 'gateKilled">322</span> of <span data-bind="gateTotal">322', red: 'Why B5 is red' },
+    walk: { ran: 5, of: 5, note: 'Five simulated buyers read it; its page lists their gaps and what was done about each.' } }),
+  P({ id: 'ai-sovereign-identity', stage: 1, name: 'AI Sovereign Identity', url: 'https://sjgant80-hub.github.io/ai-sovereign-identity/', repo: 'sjgant80-hub/ai-sovereign-identity',
+    line: 'A signed identity for every agent, and authority that is enforced: what it may do alone, what needs a human, what is refused.',
+    who: ['CISOs and security architects', 'Treasury and procurement leaders', 'Marketplaces that host other people\'s agents'],
+    gate: { killed: 415, total: 415, files: null },
+    status: [
+      { id: 'RUN', verdict: 'pass', text: 'The recorded run (issue, ask, escalate, refuse, transfer, steal, revoke, audit, attack) is made again byte for byte in CI.' },
+      { id: 'RED', verdict: 'pass', text: '33 attempts to break the ledger, each stopped at the check that names it.' },
+      { id: 'A6', verdict: 'note', text: 'Its own recorded run predicts a limit and shows it: a cut-back ledger audits clean without an outside anchor, and is caught with one.' },
+    ],
+    reds: [
+      { id: 'id-anchor', text: 'A ledger cut back to an earlier point still audits clean unless an outside anchor was published; the anchor is the point, and it is a practice to adopt, not something the code forces.' },
+      { id: 'id-stolen', text: 'A stolen key has a head start: in its recorded run a thief got £340 in 2 approved actions before the key was reported.' },
+      { id: 'id-pq', text: 'Ed25519 is not post-quantum. This is accepted and written down, not hidden; a deployment must plan a move to a post-quantum signature.' },
+      { id: 'id-scope', text: 'No independent security review. The recorder is trusted for the clock. It governs only what is routed through it, covers one agent not a fleet, has no connector to any bank or marketplace, and has no erasure design for a chained ledger.' },
+      { id: 'id-walk', text: 'Buyer walkthrough: only 2 of 5 simulated readers came back (the machine ran out of memory), so nothing is claimed for the other three.' },
+    ],
+    probes: { gate: '415/415 killed', red: 'not post-quantum' },
+    walk: { ran: 2, of: 5, note: 'Only 2 of 5 simulated readers came back; the rest did not finish.' } }),
+  P({ id: 'git-revert-for-ai', stage: 2, name: 'AI Data Rights', url: 'https://sjgant80-hub.github.io/git-revert-for-ai/', repo: 'sjgant80-hub/git-revert-for-ai',
+    line: 'Version control for what an agent has learned: revert it, name what an item influenced, and rebuild without a person\'s data.',
+    who: ['Data protection officers', 'Teams running agents that learn from customer data', 'Anyone who must honour a consent withdrawal or an erasure request'],
+    gate: { killed: 394, total: 394, files: 8 },
+    status: [
+      { id: 'C1', verdict: 'pass', text: 'Revert restores the exact prior state and all 40 held answers: 30 of 30 trials; the control changed 22 to 32 of 40.' },
+      { id: 'A1', verdict: 'pass', text: 'Attribution named the planted item exactly 30 of 30; items never seen named nothing.' },
+      { id: 'E1', verdict: 'wait', text: 'Erasure: built and sealed, but NOT RUN. It waits for the owner\'s written go. Nothing is claimed for it.' },
+    ],
+    reds: [
+      { id: 'dr-e1', text: 'The erasure claim (E1) has not been run. It touches customer data, so its run waits for the owner. No erasure result exists yet.' },
+      { id: 'dr-reach', text: 'Erasure reaches the repository only. Copies, source systems, provider logs and base model weights are outside it.' },
+      { id: 'dr-ledger', text: 'The ledger detects tampering but is unsigned, and nothing authenticates who reverts or erases.' },
+      { id: 'dr-tomb', text: 'The tombstone hash of a guessable name can be reversed by guessing. The advice is to use opaque ids; it is not enforced.' },
+      { id: 'dr-scale', text: 'Nothing is tested on a real, non-additive model adapter or at scale, the suspicion detector is not measured, and there has been no independent re-run.' },
+    ],
+    probes: { gate: 'gateKilled">394</span>', red: 'E1, erasure' },
+    walk: { ran: 3, of: 3, note: 'Three simulated buyers read it twice; page-closable gaps were fixed, and the open ones are on its page.' } }),
+  P({ id: 'ai-continuity-engine', stage: 3, name: 'AI Continuity Engine', url: 'https://sjgant80-hub.github.io/ai-continuity-engine/', repo: 'sjgant80-hub/ai-continuity-engine',
+    line: 'A tested disaster-recovery plan for AI: a portable bundle, behavioural contracts, and a drill that names what gets worse when a provider vanishes.',
+    who: ['COOs and heads of operations', 'CTOs worried about one AI supplier', 'Regulated firms with exit-plan duties'],
+    gate: { killed: 441, total: 441, files: 14 },
+    status: [
+      { id: 'K1', verdict: 'pass', text: '1998 of 1998 single-field edits to the portable bundle were refused by the named check.' },
+      { id: 'K2', verdict: 'pass', text: 'Planted breaches of the 6 behavioural contracts found: 106 of 106, none extra.' },
+      { id: 'K3', verdict: 'pass', text: 'Five models compared on one suite with dated receipts; the incumbent re-run 13.7 hours later drifted on 0 tasks.' },
+      { id: 'K4', verdict: 'pass', text: 'Four provider-loss drills kept state; with every cloud provider gone, a local model served all tasks in 46.4 s.' },
+    ],
+    reds: [
+      { id: 'ct-worse', text: 'With every cloud provider gone, the local model serves all 24 tasks but 15 of 24 are worse, there are 12 contract breaks, and in-flight work that needs memory was right 0 of 3 times. This is continuity of service, not of quality.' },
+      { id: 'ct-real', text: 'No real-customer run has been made; it waits for the owner. All tasks are made up.' },
+      { id: 'ct-sig', text: 'The signature is a textbook hash-based scheme, not a standard one; the demo key is public; there has been no independent review.' },
+      { id: 'ct-gaps', text: 'Two hosted providers were rate-limited, so none of their replies are on the tape; a third was too slow to meet the 30 s bar and was left out.' },
+    ],
+    probes: { gate: '441/441 mutants killed', red: '15 of 24 tasks were worse' },
+    walk: { ran: 3, of: 3, note: 'Three simulated buyers walked it; their gaps were fixed before this suite was written.' } }),
+  P({ id: 'ai-public-interest-auditor', stage: 4, name: 'AI Public Interest Auditor', url: 'https://sjgant80-hub.github.io/ai-public-interest-auditor/', repo: 'sjgant80-hub/ai-public-interest-auditor',
+    line: 'An independent public register for AI in public services: were the promised savings delivered, how often is it wrong, and where does the same failure recur across departments?',
+    who: ['Regulators and auditors', 'Public bodies that must show their AI works', 'Journalists and oversight committees'],
+    gate: { killed: 456, total: 456, files: 11 },
+    status: [
+      { id: 'A1-A5', verdict: 'pass', text: 'Records validated, savings recomputed from the figures, rates pooled, tampering caught, patterns found: all pass on an invented public sector.' },
+      { id: 'A6', verdict: 'pass', text: 'Never throws on hostile input: 0 throws in 39,000 calls. Its first sealed run FAILED this claim (102 throws), was fixed and resealed; both runs are kept.' },
+    ],
+    reds: [
+      { id: 'au-synth', text: 'Everything in it is invented: 18 systems, 6 public bodies, every figure. No real government data has been audited.' },
+      { id: 'au-chain', text: 'A history chain on its own catches only 22 of 57 rewrites, and 0 of the 26 that re-hash. The published anchors are what catch the rest.' },
+      { id: 'au-first', text: 'Its first sealed run failed claim A6 (102 throws in 39,000 hostile calls). It was fixed and resealed. The failed run is kept on its page.' },
+      { id: 'au-walk', text: 'Buyer walkthrough: 2 of 3 simulated readers came back; the third timed out, so nothing is claimed for it.' },
+    ],
+    probes: { gate: 'gateKilled">456</span> of', red: 'invented' },
+    walk: { ran: 2, of: 3, note: '2 of 3 simulated readers came back; the third timed out.' } }),
+]);
+
+const NEEDS = Object.freeze([
+  P({ id: 'reconstruct', product: 'ai-black-box', label: 'After an incident I must show what the agent saw and why it decided' }),
+  P({ id: 'authority', product: 'ai-sovereign-identity', label: 'Agents spend money or act in our name, and I must prove what each was allowed to do' }),
+  P({ id: 'personal', product: 'git-revert-for-ai', label: 'Agents learn from personal data, and consent can be withdrawn' }),
+  P({ id: 'outage', product: 'ai-continuity-engine', label: 'If our AI provider vanished or changed terms, work must carry on' }),
+  P({ id: 'oversight', product: 'ai-public-interest-auditor', label: 'Outsiders (a regulator, the public, a board) must be able to check what AI promised' }),
+]);
+
+// Pairings are advice, never a requirement: the five are separate products and can each be used alone.
+const PAIRINGS = Object.freeze([
+  P({ when: 'oversight', add: 'ai-black-box', why: 'An audit is only as good as the records behind the figures; a flight recorder gives it something to check against.' }),
+  P({ when: 'authority', add: 'ai-black-box', why: 'Authority says what an agent may do; a recorder shows what it saw when it asked.' }),
+  P({ when: 'personal', add: 'ai-black-box', why: 'To revert or erase, you must know which decisions an item touched; a record makes that findable.' }),
+  P({ when: 'outage', add: 'ai-sovereign-identity', why: 'When work moves to a fallback, the fallback agent needs its own bounded authority, not the incumbent\'s by accident.' }),
+]);
+
+const isStr = (x) => typeof x === 'string';
+const idsOf = (x) => (Array.isArray(x) ? x.filter(isStr) : []);
+const byId = (id) => PRODUCTS.find((p) => p.id === id);
+const inOrder = (ids) => PRODUCTS.filter((p) => ids.includes(p.id)).map((p) => p.id);
+
+function limitsFor(ids) {
+  const want = idsOf(ids);
+  return PRODUCTS.filter((p) => want.includes(p.id)).flatMap((p) => p.reds.map((r) => ({ product: p.id, id: r.id, text: r.text })));
+}
+
+function coverage(ids) {
+  const want = idsOf(ids);
+  const covered = PRODUCTS.filter((p) => want.includes(p.id)).map((p) => STAGES[p.stage]);
+  const gaps = STAGES.filter((s) => !covered.includes(s));
+  return { covered, gaps, count: covered.length, total: STAGES.length };
+}
+
+function recommend(needs) {
+  const want = idsOf(needs);
+  const picked = NEEDS.filter((n) => want.includes(n.id));
+  const ids = inOrder(picked.map((n) => n.product));
+  const suggested = [];
+  for (const pr of PAIRINGS) {
+    const gives = want.includes(pr.when), has = ids.includes(pr.add), already = suggested.some((s) => s.id === pr.add);
+    if (gives && !has && !already) suggested.push({ id: pr.add, because: pr.why, for: pr.when });
+  }
+  return { needs: picked.map((n) => n.id), ids, suggested, limits: limitsFor(ids), coverage: coverage(ids) };
+}
+
+function totals() {
+  return {
+    products: PRODUCTS.length,
+    killed: PRODUCTS.reduce((a, p) => a + p.gate.killed, 0),
+    total: PRODUCTS.reduce((a, p) => a + p.gate.total, 0),
+    reds: PRODUCTS.reduce((a, p) => a + p.reds.length, 0),
+    failed: PRODUCTS.reduce((a, p) => a + p.status.filter((s) => s.verdict === 'fail').length, 0),
+    waiting: PRODUCTS.reduce((a, p) => a + p.status.filter((s) => s.verdict === 'wait').length, 0),
+  };
+}
+
+// drift(id, text) → null for an id that is not one of the five; otherwise whether the live page still carries the
+// gate figure and the red this page quotes for it
+function drift(id, text) {
+  const p = byId(id);
+  if (p === undefined) return null;
+  const t = isStr(text) ? text : '';
+  const missing = [];
+  if (!t.includes(p.probes.gate)) missing.push('gate');
+  if (!t.includes(p.probes.red)) missing.push('red');
+  return { id: p.id, ok: missing.length === 0, missing };
+}
+
+const MAX = 1e12;
+const whole = (x, hi) => Number.isInteger(x) && x >= 0 && x <= hi;
+// estimate({ incidents, hours, hourly, cutPct, runCost }) → money in whole pounds. cost now = incidents x hours x hourly
+// (a year of investigating agent incidents); saving = that, cut by cutPct, rounded DOWN; net = saving less what it costs
+// the buyer to run the products. The buyer chooses every figure: none is supplied here. A negative net is shown as one.
+function estimate(input) {
+  const o = input !== null && typeof input === 'object' ? input : {};
+  const { incidents, hours, hourly, cutPct, runCost } = o;
+  if (!whole(incidents, MAX) || !whole(hours, MAX) || !whole(hourly, MAX) || !whole(runCost, MAX)) return { ok: false, why: 'Every figure must be a whole number of at least 0.' };
+  if (!whole(cutPct, 100)) return { ok: false, why: 'The cut must be a whole percentage from 0 to 100.' };
+  const now = incidents * hours * hourly;
+  if (!Number.isSafeInteger(now)) return { ok: false, why: 'Those figures are too large to add up exactly.' };
+  const saving = Math.floor((now * cutPct) / 100), net = saving - runCost;
+  return { ok: true, now, saving, runCost, net, negative: net < 0 };
+}
+return { STAGES, PRODUCTS, NEEDS, PAIRINGS, limitsFor, coverage, recommend, totals, drift, estimate };
+})();
+
+// src/run.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const RUN = (() => {
+// run.mjs — the suite's own sealed run: the five-product registry and the recommender, driven over every one of the
+// 31 ways a buyer can tick the five worries, then over thousands of garbage inputs. A pure function of the code and of
+// the seed (no model, no network, no clock), so CI and the page can make it again and compare it byte for byte.
+const { PRODUCTS, NEEDS, STAGES, recommend, limitsFor, coverage, totals, drift, estimate } = SUITE;
+
+const SEED = 20261214;
+const FUZZ = 3000;
+
+// a small seeded generator (32-bit linear congruential): the same garbage every time
+const gen = (seed) => { let s = seed >>> 0; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; };
+
+const WEIRD = [undefined, null, NaN, Infinity, -1, 0, 1.5, 1e308, '', 'x', '__proto__', 'constructor', [], {}, [[]], { id: 'ai-black-box' }, () => 1, Symbol('s'), 10n, true];
+const pick = (r, a) => a[Math.floor(r() * a.length)];
+
+// hands: stand-ins for the functions under test, so a test can make one throw and see the run record it
+function makeRun(seed = SEED, fuzz = FUZZ, hands = {}) {
+  const h = { recommend, limitsFor, coverage, drift, estimate, ...hands };
+  const subsets = [];
+  for (let mask = 1; mask < 1 << NEEDS.length; mask++) {
+    const needs = NEEDS.filter((_, i) => (mask >> i) & 1).map((n) => n.id);
+    const r = recommend(needs);
+    subsets.push({ mask, needs, ids: r.ids, limits: r.limits.length, covered: r.coverage.count, gaps: r.coverage.gaps.length, suggested: r.suggested.map((s) => s.id) });
+  }
+  const r = gen(seed);
+  let throws = 0, calls = 0, estimateOk = 0, picked = 0;
+  const known = PRODUCTS.map((p) => p.id).concat(NEEDS.map((n) => n.id));
+  const wild = () => pick(r, WEIRD.concat(known));
+  const mix = (...fs) => pick(r, fs)();
+  const int = () => Math.floor(r() * 1000);
+  const num = () => mix(int, int, int, int, int, int, int, wild, wild, wild);
+  const bag = () => { const n = Math.floor(r() * 5); return Array.from({ length: n }, wild); };
+  const attempt = (f) => { calls++; try { return f(); } catch { throws++; return undefined; } };
+  for (let i = 0; i < fuzz; i++) {
+    const rec = attempt(() => h.recommend(mix(bag, wild)));
+    if (rec && rec.ids.length > 0) picked++;
+    attempt(() => h.limitsFor(mix(bag, wild)));
+    attempt(() => h.coverage(mix(bag, wild)));
+    attempt(() => h.drift(wild(), wild()));
+    const est = attempt(() => h.estimate({ incidents: num(), hours: num(), hourly: num(), cutPct: num(), runCost: num() }));
+    if (est && est.ok === true) estimateOk++;
+    attempt(() => h.estimate(wild()));
+  }
+  const all = limitsFor(PRODUCTS.map((p) => p.id));
+  return {
+    v: 'provable-agent-trust-run/1', seed, fuzz,
+    stages: STAGES.length,
+    products: PRODUCTS.map((p) => ({ id: p.id, stage: p.stage, url: p.url, killed: p.gate.killed, total: p.gate.total, reds: p.reds.length, hasStatus: p.status.length })),
+    totals: totals(),
+    subsets,
+    allLimits: all.length,
+    empty: { ids: recommend([]).ids.length, gaps: coverage([]).gaps.length },
+    fuzzResult: { calls, throws, picked, estimateOk },
+  };
+}
+return { SEED, FUZZ, gen, makeRun };
+})();
+
+// src/claims.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const CLAIMS = (() => {
+// claims.mjs — this build's claims, each a verdict worked out from the recorded run and nothing else. A claim with no
+// run behind it is PENDING (pass: null): never passed, never failed, by default. The bars below are written in CLAIMS.md
+// BEFORE the run, and the seal (node scripts/seal.mjs) freezes both files.
+//
+//   CLAIMS                the claims, each with its bar in words and the test that rules on a run
+//   verdicts(run)         → [{ id, name, bar, pass, result }]
+//   receipts(run)         → the page's receipts: [{ n, label, src }], or [] while nothing is measured
+// Pure and total: a run that is not whole is refused (every claim pending), never thrown at.
+const { PRODUCTS, NEEDS, STAGES } = SUITE;
+
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const arr = (o, k) => { const v = get(o, k); return Array.isArray(v) ? v : []; };
+const int = Number.isInteger;
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const fix = (n) => String(n);
+
+// what the recommender must name for a set of needs, worked out here from the data and not from the recommender
+const expectIds = (needs) => PRODUCTS.filter((p) => NEEDS.some((n) => needs.includes(n.id) && n.product === p.id)).map((p) => p.id);
+const redsOf = (ids) => PRODUCTS.filter((p) => ids.includes(p.id)).reduce((a, p) => a + p.reds.length, 0);
+
+const CLAIMS = [
+  { id: 'S1', name: 'The registry is whole', bar: 'all five products are present in pipeline order, each with its live page on github.io, a gate with every planted bug killed, at least one claim and at least one stated limit',
+    test: (run) => {
+      const ps = arr(run, 'products');
+      const ok = ps.filter((p, i) => get(p, 'stage') === i && /^https:\/\/sjgant80-hub\.github\.io\/[a-z0-9-]+\/$/.test(String(get(p, 'url'))) && int(get(p, 'killed')) && get(p, 'killed') > 0 && get(p, 'killed') === get(p, 'total') && get(p, 'reds') >= 1 && get(p, 'hasStatus') >= 1).length;
+      return { pass: ps.length === PRODUCTS.length && ok === PRODUCTS.length && get(run, 'stages') === STAGES.length, result: `${ok} of ${ps.length} products whole, in ${get(run, 'stages')} stages` };
+    } },
+  { id: 'S2', name: 'The right products are named', bar: 'for every one of the 31 ways to tick the five worries, the recommender names exactly the products those worries need, in pipeline order, no more and no fewer',
+    test: (run) => {
+      const ss = arr(run, 'subsets'), right = ss.filter((s) => same(get(s, 'ids'), expectIds(arr(s, 'needs')))).length;
+      return { pass: ss.length === 31 && right === 31, result: `${right} of ${ss.length} combinations name exactly the right products` };
+    } },
+  { id: 'S3', name: 'Every red travels with its product', bar: 'for every combination, the limits carried equal the sum of the stated limits of the products named, none dropped; the full suite carries all of them',
+    test: (run) => {
+      const ss = arr(run, 'subsets'), right = ss.filter((s) => get(s, 'limits') === redsOf(arr(s, 'ids'))).length, all = PRODUCTS.reduce((a, p) => a + p.reds.length, 0);
+      return { pass: ss.length === 31 && right === 31 && get(run, 'allLimits') === all && get(get(run, 'totals'), 'reds') === all, result: `${right} of ${ss.length} combinations carry every limit; the full suite carries ${get(run, 'allLimits')} of ${all}` };
+    } },
+  { id: 'S4', name: 'Gaps are named, not hidden', bar: 'covered stages plus open stages always make five; ticking nothing leaves all five open and names no product; every combination reports its open stages',
+    test: (run) => {
+      const ss = arr(run, 'subsets'), right = ss.filter((s) => get(s, 'covered') + get(s, 'gaps') === STAGES.length && get(s, 'covered') === arr(s, 'ids').length).length, e = get(run, 'empty');
+      return { pass: ss.length === 31 && right === 31 && get(e, 'ids') === 0 && get(e, 'gaps') === STAGES.length, result: `${right} of ${ss.length} combinations account for all five stages; ticking nothing leaves ${get(e, 'gaps')} open` };
+    } },
+  { id: 'S5', name: 'It never throws', bar: 'zero throws in six functions hit with 3000 rounds of garbage each (18,000 calls): wrong types, symbols, bigints, prototype names, huge numbers',
+    test: (run) => {
+      const f = get(run, 'fuzzResult');
+      return { pass: int(get(f, 'calls')) && get(f, 'calls') === 6 * get(run, 'fuzz') && get(run, 'fuzz') >= 3000 && get(f, 'throws') === 0, result: `${get(f, 'throws')} throws in ${get(f, 'calls')} hostile calls` };
+    } },
+];
+
+const whole = (run) => run !== null && typeof run === 'object' && Array.isArray(get(run, 'subsets')) && Array.isArray(get(run, 'products')) && get(run, 'subsets').length > 0;
+
+function verdicts(run) {
+  return CLAIMS.map((c) => {
+    const r = whole(run) ? c.test(run) : { pass: null, result: 'the run has not been made' };
+    return { id: c.id, name: c.name, bar: c.bar, pass: r.pass, result: r.result };
+  });
+}
+
+// the page's receipts. Each carries the place its number can be checked.
+function receipts(run) {
+  if (!whole(run)) return [];
+  const t = get(run, 'totals');
+  return [
+    { n: `${fix(arr(run, 'products').length)} of ${fix(PRODUCTS.length)}`, label: 'products live, each with its own gate and its own sealed claims', src: '#products', srcLabel: 'receipt: the five product cards' },
+    { n: `${fix(get(t, 'killed'))}/${fix(get(t, 'total'))}`, label: 'planted bugs killed, added up across the five products’ own gates', src: '#products', srcLabel: 'receipt: each card links to its own gate' },
+    { n: fix(get(run, 'allLimits')), label: 'stated limits carried into this suite, with nothing dropped', src: '#limits', srcLabel: 'receipt: every limit, listed below' },
+  ];
+}
+return { CLAIMS, verdicts, receipts };
+})();
+
+// app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
+// Every number it writes is worked out here from the registry (SUITE) or from data/run.json by src/claims.mjs.
+// With no run, it says "sealing now".
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? await r.json() : null; } catch { return null; } };
+const SEALING = '<span class="tag gd">sealing now</span>';
+const S = { run: null, published: null, verdicts: [], crystal: null };
+const gbp = (n) => '£' + Number(n).toLocaleString('en-GB');
+const TAG = { pass: ['cy', 'pass'], fail: ['rd', 'fail · kept'], wait: ['gd', 'not run'], note: ['off', 'known limit'] };
+
+function cards() {
+  return SUITE.PRODUCTS.map((p) => {
+    const tags = p.status.map((s) => `<span class="tag ${TAG[s.verdict][0]}" title="${esc(s.text)}">${esc(s.id)} · ${TAG[s.verdict][1]}</span>`).join('');
+    const detail = p.status.map((s) => `<p><b>${esc(s.id)}</b> ${esc(s.text)}</p>`).join('');
+    const reds = p.reds.map((r) => `<p>${esc(r.text)}</p>`).join('');
+    return `<div class="act lift reveal" id="card-${esc(p.id)}"><span class="num">${p.stage + 1} · ${esc(SUITE.STAGES[p.stage])}</span><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p>`
+      + `<div class="card-gate">${p.gate.killed}/${p.gate.total} <span>planted bugs killed</span></div><div class="card-tags">${tags}</div>`
+      + `<a class="btn primary" href="${esc(p.url)}">Open the live product ↗</a>`
+      + `<details class="honest"><summary>Who it is for, and its claims in full</summary><div class="in"><p><b>For</b> ${esc(p.who.join('; '))}.</p>${detail}<p>${esc(p.walk.note)}</p></div></details>`
+      + `<details class="honest"><summary>Its ${p.reds.length} limits</summary><div class="in">${reds}</div></details></div>`;
+  }).join('');
+}
+function limitSummary() {
+  const t = { ...SUITE.totals(), partial: SUITE.PRODUCTS.filter((p) => p.walk.ran < p.walk.of).length };
+  return `${t.reds} stated limits across ${t.products} products. ${t.failed} claim failed and is kept in red (the Black Box root-cause claim). ${t.waiting} claim has not been run (Data Rights erasure). All buyer walkthroughs are simulated; ${t.partial} of the ${t.products} came back incomplete.`;
+}
+function limitList() {
+  return SUITE.PRODUCTS.map((p) => `<p><b>${esc(p.name)}</b> <a href="${esc(p.url)}">live page ↗</a></p>` + p.reds.map((r) => `<p>${esc(r.text)}</p>`).join('')).join('');
+}
+function needsBox() {
+  return SUITE.NEEDS.map((n) => `<label class="need"><input type="checkbox" value="${esc(n.id)}"> <span>${esc(n.label)}</span></label>`).join('');
+}
+const ticked = () => Array.from(document.querySelectorAll('#needs input')).filter((i) => i.checked).map((i) => i.value);
+function recommend() {
+  const r = SUITE.recommend(ticked());
+  Array.from(document.querySelectorAll('#pipe li')).forEach((li) => li.classList.toggle('on', r.ids.includes(li.dataset.id)));
+  if (!r.ids.length) { $('recOut').innerHTML = 'Tick a worry, then press the button.'; return r; }
+  const name = (id) => SUITE.PRODUCTS.find((p) => p.id === id);
+  const list = r.ids.map((id) => `<li><b>${esc(name(id).name)}</b> · <a href="${esc(name(id).url)}">live page ↗</a></li>`).join('');
+  const more = r.suggested.map((s) => `<li><b>${esc(name(s.id).name)}</b>, offered as a pairing: ${esc(s.because)}</li>`).join('');
+  const lims = r.limits.map((l) => `<li class="lim">${esc(l.text)}</li>`).join('');
+  $('recOut').innerHTML = `<b>You need ${r.ids.length} of the 5.</b><ul>${list}</ul>`
+    + (more ? `<b>Worth a look as well</b><ul>${more}</ul>` : '')
+    + `<b>Covers ${r.coverage.count} of ${r.coverage.total} stages.</b> ${r.coverage.gaps.length ? 'Open: ' + esc(r.coverage.gaps.join(', ')) + '.' : 'None open.'}`
+    + `<br><b>The ${r.limits.length} limits that come with them</b><ul>${lims}</ul>`;
+  return r;
+}
+async function checkLive() {
+  const btn = $('driftBtn'), out = $('driftOut');
+  btn.disabled = true; out.innerHTML = 'Reading the five live pages…';
+  const rows = [];
+  for (const p of SUITE.PRODUCTS) {
+    let text = null, status = 'could not be reached from this browser';
+    try { const r = await fetch(p.url); status = 'answered ' + r.status; text = r.ok ? await r.text() : null; } catch { text = null; }
+    const d = SUITE.drift(p.id, text);
+    rows.push(`<div>${d.ok ? '<span class="ok">✓</span>' : '<span class="no">✗</span>'} <b>${esc(p.name)}</b>: ${esc(status)}${text === null ? '' : d.ok ? ', and it still says what this page quotes' : ', but it no longer carries: ' + esc(d.missing.join(', '))}</div>`);
+  }
+  out.innerHTML = rows.join('');
+  btn.disabled = false;
+}
+const fields = ['nIncidents', 'nHours', 'nHourly', 'nCut', 'nRun'];
+const num = (v) => { const s = String(v).replace(/[,\s£]/g, ''); return /^\d{1,13}$/.test(s) ? Number(s) : NaN; };
+function work() {
+  const [incidents, hours, hourly, cutPct, runCost] = fields.map((f) => num($(f).value));
+  const e = SUITE.estimate({ incidents, hours, hourly, cutPct, runCost });
+  $('estOut').innerHTML = e.ok
+    ? `Incidents now cost you <b>${gbp(e.now)}</b> a year (${incidents} × ${hours} hours × ${gbp(hourly)}). A ${cutPct}% cut saves <b>${gbp(e.saving)}</b>. You spend ${gbp(e.runCost)} to run it. Net: <b class="${e.negative ? 'fail' : 'pass'}">${e.negative ? '−' : ''}${gbp(Math.abs(e.net))}</b>${e.negative ? ' (a loss at this cut)' : ''}. This is your figures only; the cut is your assumption, not our claim.`
+    : esc(e.why === 'Every figure must be a whole number of at least 0.' ? 'Fill all five boxes with whole numbers.' : e.why);
+}
+function example() {
+  [12, 40, 60, 50, 5000].forEach((v, i) => { $(fields[i]).value = String(v); });
+  work();
+  $('estOut').innerHTML += ' <span class="pend">(Made-up figures, to show the sums. Use your own.)</span>';
+}
+
+function build() {
+  $('cards').innerHTML = cards();
+  $('limitSummary').innerHTML = esc(limitSummary());
+  $('limitList').innerHTML = limitList();
+  $('needs').innerHTML = needsBox();
+}
+function render() {
+  S.verdicts = CLAIMS.verdicts(S.run);
+  const rc = CLAIMS.receipts(S.run);
+  $('receipts').innerHTML = rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="now">${esc(r.n)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="${esc(r.src)}">${esc(r.srcLabel)} ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
+  $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}</div></div>`).join('');
+  const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
+  $('facet').innerHTML = S.run ? `${n(true)} of 5 own claims passed · ${n(false)} failed and kept · point at a face` : 'Sealing now · the gold faces are its claims';
+  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
+}
+function rejudge() {
+  if (!S.run) { $('rejudgeOut').innerHTML = 'There is no recorded run yet: every claim is pending.'; return; }
+  const { seal, ...recorded } = S.run;
+  const again = RUN.makeRun();
+  const same = JSON.stringify(again) === JSON.stringify(recorded);
+  const v = CLAIMS.verdicts(again);
+  $('rejudgeOut').innerHTML = `<span class="${same ? 'pass' : 'fail'}">${same ? 'The run made again here is the committed run, byte for byte.' : 'The run made here is NOT the committed run.'}</span> ${v.map((x) => `${x.id} ${x.pass === true ? 'pass' : x.pass === false ? 'FAIL' : 'pending'}`).join(', ')}`;
+}
+const ready = (async () => {
+  const published = await getJSON('data/published.json');
+  S.published = published;
+  S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
+  build();
+  render();
+  $('recommend').addEventListener('click', recommend);
+  Array.from(document.querySelectorAll('#needs input')).forEach((i) => i.addEventListener('change', recommend));
+  $('driftBtn').addEventListener('click', checkLive);
+  $('rejudge').addEventListener('click', rejudge);
+  $('estimate').addEventListener('click', work);
+  $('example').addEventListener('click', example);
+  S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
+  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
+  HOUSE.reveal(document); HOUSE.light(document);
+})();
+window.__build = { ready, S, render, rejudge, recommend, checkLive, work, example };
+</script>
+</body>
+</html>

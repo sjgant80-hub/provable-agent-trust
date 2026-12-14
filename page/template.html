@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Provable Agent Trust: five live products that prove what AI agents did</title>
+<meta name="description" content="Five live, gated products that record, identify, bound, recover and audit AI agents, with every failure and limit left on the page. Pick the ones you need, re-run each yourself, read the red list first.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+.links.left{justify-content:flex-start;margin-top:28px}
+.pipe{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.pipe li{position:relative;border:1px solid var(--line);border-radius:16px;padding:18px 16px 16px;background:linear-gradient(180deg,var(--panel),#050c15);transition:.2s ease}
+.pipe li:not(:last-child)::after{content:"\2192";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--cyan);font:700 18px var(--mono)}
+.pipe li.on{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan-dim),0 20px 50px -30px var(--cyan)}
+.pipe .st{font:500 11px/1.3 var(--mono);letter-spacing:.14em;color:var(--cyan)}
+.pipe .q{display:block;margin:8px 0 10px;color:var(--soft);font-size:14px;line-height:1.45}
+.pipe b{font-family:var(--display);font-weight:500;font-size:17px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 12px}
+.tbl th,.tbl td{border-top:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;color:var(--soft)}
+.tbl th{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tbl td b{color:var(--ink)}
+.card-tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.card-gate{font:700 13px var(--mono);color:var(--cyan);margin-top:14px}
+.card-gate span{color:var(--muted);font-weight:500}
+.act .who{font-size:13px;color:var(--muted);margin-top:10px;flex:0}
+.act details.honest{margin:16px 0 0;max-width:none}
+.act .btn{margin-top:14px;align-self:flex-start;white-space:normal}
+.need{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line2);font-size:14.5px;color:var(--soft);cursor:pointer;text-transform:none;letter-spacing:0;font-family:var(--sans);font-weight:400}
+.need:first-child{border-top:none}
+.need input{min-height:0;margin-top:3px;width:18px;height:18px;accent-color:var(--cyan);flex:none}
+.rec ul{margin:8px 0 0;padding-left:18px}
+.rec li{margin:6px 0}
+.rec .lim{color:var(--soft);font:400 13px/1.5 var(--sans)}
+.rec a{color:var(--cyan)}
+.drift span.ok{color:var(--cyan)}.drift span.no{color:var(--red)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.walk td:first-child{white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 56px;border:1px solid var(--line2);border-radius:14px;background:#040b13;color:var(--soft);font-size:15px;line-height:1.55}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:12px;font:700 20px var(--mono);color:var(--cyan)}
+.steps li b{color:var(--ink)}
+@media(max-width:900px){.pipe{grid-template-columns:1fr;gap:30px}.pipe li:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-27px;transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this page's own five claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Provable Agent Trust</p>
+    <h1>Prove what your AI agents did, <em>and show the red.</em></h1>
+    <p class="sub">Five live products that record an agent, prove who it is and what it may do, honour data rights, survive a supplier failing, and let outsiders audit it. Every failure is left on the page.</p>
+    <div class="cta"><a class="btn primary" href="#glass">Which do I need?</a><a class="btn ghost" href="#limits">Read the red list first</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
+</header>
+
+<section class="pad" id="what">
+  <div class="wrap">
+    <p class="kline reveal">What it is</p>
+    <h2 class="claim reveal">One stack. <b>Five questions every agent must answer.</b></h2>
+    <p class="lede reveal">AI agents now spend money, handle personal data and decide things about people. When one goes wrong, "trust us" is not an answer. These five tools make each kind of trust something an outsider can re-check.</p>
+    <ol class="pipe reveal" id="pipe" aria-label="The five products as one pipeline">
+      <li data-id="ai-black-box"><span class="st">1 · RECORD</span><span class="q">What did the agent see, and why did it decide?</span><b>AI Black Box</b></li>
+      <li data-id="ai-sovereign-identity"><span class="st">2 · IDENTITY</span><span class="q">Who is it, and what was it allowed to do?</span><b>AI Sovereign Identity</b></li>
+      <li data-id="git-revert-for-ai"><span class="st">3 · DATA RIGHTS</span><span class="q">Can what it learned be reverted or erased?</span><b>AI Data Rights</b></li>
+      <li data-id="ai-continuity-engine"><span class="st">4 · CONTINUITY</span><span class="q">What happens when its provider disappears?</span><b>AI Continuity Engine</b></li>
+      <li data-id="ai-public-interest-auditor"><span class="st">5 · AUDIT</span><span class="q">Did it keep its promises, as judged by outsiders?</span><b>AI Public Interest Auditor</b></li>
+    </ol>
+    <p class="lede reveal"><b>Read this before you buy anything.</b> The five are separate products. Each works alone. They do not yet pass records to each other: joining them is integration work, set out below, not something already shipped.</p>
+  </div>
+</section>
+
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Three steps. <b>None needs us.</b></h2>
+    <div class="acts reveal">
+      <div class="act lift"><span class="num">STEP 1</span><h3>Say what worries you</h3><p>Tick your worries in the box below. It names the products you need and the limits that come with them.</p><a class="go" href="#glass">Open the box →</a></div>
+      <div class="act lift"><span class="num">STEP 2</span><h3>Press the button on the product</h3><p>Each product can make its own sealed run again in your browser. Press it.</p><a class="go" href="#products">See the five →</a></div>
+      <div class="act lift"><span class="num">STEP 3</span><h3>Read the red list</h3><p>Before the brochure, read what each product does not do yet.</p><a class="go" href="#limits">Read the limits →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="products">
+  <div class="wrap">
+    <p class="kline reveal">The five products</p>
+    <h2 class="claim reveal">Live now. <b>Each one gated.</b></h2>
+    <div class="acts" id="cards">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Which do I need?</span><br><span class="b">Tick what is true.</span></h2>
+    <p class="sub2 reveal">Worked out by gated code in your browser. Nothing is sent anywhere.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Your worries</h3><p class="hint">Tick every one that applies to you.</p>
+      <div id="needs">Sealing now.</div>
+      <div class="row" style="margin-top:14px"><button id="recommend" class="btn primary" type="button">Show me</button></div>
+      <div class="out rec" id="recOut" aria-live="polite">Tick a worry, then press the button.</div>
+    </div>
+    <div class="glass reveal" style="text-align:left"><h3>Are these figures still true?</h3><p class="hint">Reads the five live product pages from your browser, and checks that the gate figure and the red this page quotes are still there.</p>
+      <div class="row"><button id="driftBtn" class="btn primary" type="button">Check the five live pages</button></div>
+      <div class="out drift" id="driftOut" aria-live="polite">Not checked yet. Press the button.</div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">What this page itself proves</p>
+    <h2 class="claim reveal">It adds <b>no claim</b> about the products. It carries them faithfully.</h2>
+    <div class="stats" id="receipts">Sealing now.</div>
+    <details class="honest reveal" open><summary>The five claims, with their pass marks</summary><div class="in"><div class="stack" id="claimStack">Sealing now.</div></div></details>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><p class="hint">Makes the whole run again here, from the code in this page, and compares it with the committed run.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Make the run again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+  </div>
+</section>
+
+<section class="pad" id="limits">
+  <div class="wrap">
+    <p class="kline reveal">Honest limits</p>
+    <h2 class="claim reveal">Every red, <b>carried forward.</b></h2>
+    <p class="lede reveal" id="limitSummary">Sealing now.</p>
+    <details class="honest reveal" open><summary>All the stated limits, product by product</summary><div class="in" id="limitList">Sealing now.</div></details>
+    <details class="honest reveal" open><summary>Limits of the suite itself</summary><div class="in">
+      <p><b>Not one runtime.</b> The five products do not call each other. Handing a record from one to the next is done by people today.</p>
+      <p><b>No real customer.</b> Every sealed run in all five uses invented data. No product has been run for a real customer, and none has had an independent security review.</p>
+      <p><b>Gates test code, not fitness.</b> A mutation gate shows the tests catch planted bugs in the code. It does not show a product is right for your problem.</p>
+      <p><b>Figures are copied.</b> Gate counts and verdicts here are copied from each product's own page on 14 December 2026. The button above checks they are still there; it cannot check they are true.</p>
+      <p><b>Simulated buyers.</b> The walkthrough below is scripted readers, not customers.</p>
+      <p><b>No certification.</b> No regulator has approved any of these products for any rule.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">One agent action, <b>five checks.</b></h2>
+    <p class="lede reveal">A made-up bank's payments agent is asked to pay a supplier £4,200. Each step is something that product's own recorded run does. The hand-offs between steps are done by people today.</p>
+    <ol class="steps reveal">
+      <li><b>Record.</b> Its inputs and answer go into a signed, hash-chained log. A cut-back log is caught only if its head was published outside.</li>
+      <li><b>Identity.</b> £4,200 is over its £500 solo limit but under the £5,000 manager tier, so it must ask a human.</li>
+      <li><b>Data rights.</b> A customer withdraws consent. The owner reverts what the agent learned, and a diff names the items it touched.</li>
+      <li><b>Continuity.</b> Its model provider goes down. The drilled plan moves the work to a fallback and names which tasks are now worse.</li>
+      <li><b>Audit.</b> An outsider re-runs the published figures and checks promised savings against measured ones.</li>
+      <li><b>Look back.</b> Step 1's record lets steps 3 and 5 be checked afterwards.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pad" id="blueprint">
+  <div class="wrap">
+    <p class="kline reveal">The blueprint</p>
+    <h2 class="claim reveal">Five organs, <b>one set of habits.</b></h2>
+    <p class="lede reveal">Each product is a public repository of small, pure kernels with no network, clock or random inside. The same habits run through all five.</p>
+    <details class="honest reveal" open><summary>The five organs and what they are made of</summary><div class="in">
+      <table class="tbl"><thead><tr><th>Organ</th><th>Main kernels</th><th>What an outsider can re-run</th></tr></thead><tbody>
+      <tr><td><b>Black Box</b></td><td>hash, one-time signatures from SHA-256, record, forensics, tamper, cost</td><td>The sealed run of 30 invented incidents, made again from a tape of model replies, byte for byte.</td></tr>
+      <tr><td><b>Sovereign Identity</b></td><td>did:key, signed messages, manifest, 12-stage authority, ledger, audit, exposure</td><td>The recorded run, 33 attacks on the ledger, and an in-browser check with real Ed25519 signatures.</td></tr>
+      <tr><td><b>Data Rights</b></td><td>learned-checkpoint, attribution, erasure, saving</td><td>The 30-trial revert and attribution runs, byte for byte. The erasure run is not made yet.</td></tr>
+      <tr><td><b>Continuity Engine</b></td><td>bundle, contracts, matrix, failover, exposure</td><td>The sealed run from a tape of replies, and a drill that names what gets worse.</td></tr>
+      <tr><td><b>Public Interest Auditor</b></td><td>record, savings, rates, history, patterns, tamper</td><td>The run on an invented public sector, with the failed first run kept beside the passing second.</td></tr>
+      <tr><td><b>Shared habits</b></td><td>SHA-256 everywhere, hash-chained ledgers, claims written down before the run</td><td>A seal that freezes the code, a mutation gate that must kill every planted bug, and CI that makes each run again.</td></tr>
+      </tbody></table>
+      <p>This suite page follows the same pattern in miniature: a registry of the five, a recommender, a limits carrier, a drift check and an estimator, all pure and all gated.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="adoption">
+  <div class="wrap">
+    <p class="kline reveal">Adoption</p>
+    <h2 class="claim reveal">Start with one. <b>Add the next when it earns it.</b></h2>
+    <ol class="steps reveal">
+      <li><b>Pick.</b> Use the box above to choose one product.</li>
+      <li><b>Pilot.</b> Run it beside one agent, on made-up data first.</li>
+      <li><b>Shadow.</b> Check real decisions without blocking anything.</li>
+      <li><b>Enforce, then extend.</b> Let it block, then add the next product.</li>
+    </ol>
+    <details class="honest reveal"><summary>How a bank rolls out the suite</summary><div class="in">
+      <p><b>First, Identity and Black Box.</b> Agents that move money are where an unbounded agent costs most. Bound what each may do alone, and record what it saw when it asked.</p>
+      <p><b>Next, Data Rights.</b> If agents learn from customer data, put their learned state under version control, so a consent withdrawal has a revert to point to. Run the erasure test before relying on erasure.</p>
+      <p><b>Then, Continuity.</b> Regulators ask financial firms for exit plans for critical suppliers. A tested drill is evidence for that plan. It is not the plan.</p>
+      <p><b>Last, an audit function.</b> The Auditor was built for public bodies. A bank's internal audit would use its register and savings check on its own AI programme, which is an adaptation that has not been made.</p>
+      <p><b>What you must supply.</b> The connectors from your agent platform to the recorder and the authority check. None exists for any bank system today.</p></div></details>
+    <details class="honest reveal"><summary>How a government body rolls out the suite</summary><div class="in">
+      <p><b>First, the register.</b> The Auditor's public register of AI systems, promised and measured savings, error and appeal rates is the part the public can read. Publish its anchors, or its history is easy to rewrite.</p>
+      <p><b>Next, the record.</b> The Black Box gives each decision about a citizen an evidence trail that an appeals process or an auditor can replay.</p>
+      <p><b>Then, rights and identity.</b> Data Rights for consent and erasure duties. Identity for the agents your officials delegate to.</p>
+      <p><b>Procurement note.</b> The Auditor's data is wholly invented today. Ask for a pilot on one real system, with the owner's written go-ahead.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="brochure">
+  <div class="wrap">
+    <p class="kline reveal">The brochure</p>
+    <h2 class="claim reveal">The case for the stack, <b>and against it.</b></h2>
+    <p class="lede reveal">Written for a buyer. Each part opens with one click. The limits are above, and repeated wherever a claim could be read too far.</p>
+
+    <details class="honest reveal"><summary>What each role gets</summary><div class="in">
+      <p><b>CEO.</b> One answer to "can we prove what our agents did?" in place of five vendor promises. Each claim can be re-run by an outsider, and the red parts are shown before a regulator finds them.</p>
+      <p><b>CFO.</b> Agents cannot spend past a tier without a human, every decision is recorded, and you can put your own figures into the estimator below. We set no price and no saving for you.</p>
+      <p><b>COO.</b> The Continuity Engine drills a provider loss before it happens and names which tasks get worse. It says plainly that a fallback model keeps work going, not always as well.</p>
+      <p><b>CISO.</b> Signed identity, enforced tiers, revocation, dated compromise, a tamper-evident log with an outside anchor, and an attack kit. Known limits: Ed25519 is not post-quantum, a stolen key has a head start, and no independent review exists.</p>
+      <p><b>DPO.</b> Revert an agent's learned state, name which learned items a person's data touched, and rebuild without them. The erasure test has not been run, and erasure reaches the repository only: copies and provider logs are outside it.</p>
+      <p><b>Regulator.</b> A way to ask for evidence an outsider can re-check: a register of systems, promised against measured savings, cross-department patterns, and a replayable record. All its sample data is invented today.</p>
+      <p><b>CTO.</b> MIT licence, plain JavaScript, no server to sign up for. Kernels are small pure functions, each file mutation-gated, and CI makes every sealed run again from committed code.</p></div></details>
+
+    <details class="honest reveal"><summary>Cost: your numbers, and what to compare against</summary><div class="in">
+      <p><b>No price is set here.</b> Price, support terms and data-processing terms are agreed per deployment with the supplier. The code is MIT licensed, so your cost is integration, running it and support.</p>
+      <p><b>What to compare.</b> What you pay now for logging, observability and vendor assurance (per-seat software, hosted logging on a cloud bill), plus the hours your teams spend reconstructing an agent incident.</p>
+      <p><b>The sums can come out negative.</b> If the cut you can defend is too small to cover what it costs you to run, the estimator shows a loss, in red. It does not round it away.</p>
+      <p><b>Why per-seat pricing is the wrong yardstick.</b> Governance cost follows the number of agents and incidents, not the number of people. Compare on that basis.</p></div>
+      <div class="glass" style="margin:0 20px 20px;text-align:left"><h3>Your own numbers</h3><p class="hint">Every figure is yours. The sums are done by gated code in this page, in whole pounds.</p>
+        <div class="nums">
+          <label>Incidents a year<input id="nIncidents" inputmode="numeric" autocomplete="off"></label>
+          <label>Hours to reconstruct one<input id="nHours" inputmode="numeric" autocomplete="off"></label>
+          <label>Cost of an hour, £<input id="nHourly" inputmode="numeric" autocomplete="off"></label>
+          <label>Cut you can defend, %<input id="nCut" inputmode="numeric" autocomplete="off"></label>
+          <label>Your yearly cost to run it, £<input id="nRun" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <div class="row"><button id="estimate" class="btn primary" type="button">Work it out</button><button id="example" class="btn ghost" type="button">Fill with made-up figures</button></div>
+        <p class="out" id="estOut" aria-live="polite">Enter your own figures, then press the button.</p></div></details>
+
+    <details class="honest reveal"><summary>Deployment as a suite</summary><div class="in">
+      <p><b>What you get.</b> Five public repositories. Each page runs in a browser and each kernel runs in Node. There is no shared service and no account.</p>
+      <p><b>What you build.</b> The calls from your agent platform to the recorder and the authority check, and the hand-offs between the five. This is engineering work in your stack.</p>
+      <p><b>What a shared evidence format would add.</b> One log that the recorder, the authority check and the auditor all read. It does not exist yet, and is the first integration worth paying for.</p>
+      <p><b>Order.</b> Use the adoption steps above. Do not start with all five.</p></div></details>
+
+    <details class="honest reveal"><summary>Security, data protection and compliance answers</summary><div class="in">
+      <p><b>Where does data go?</b> This page sends nothing anywhere: the recommender and the estimator run in your browser, and it loads no tracker. The drift check only reads the five public product pages.</p>
+      <p><b>What cryptography?</b> SHA-256 throughout. Ed25519 for identity. A hash-based one-time signature in the Black Box and the Continuity Engine, which is a textbook scheme and not a standard one. None has had an independent review. Ed25519 is not post-quantum.</p>
+      <p><b>What personal data was used?</b> None. Every sealed run uses invented people, banks and departments.</p>
+      <p><b>Which rules do they help with?</b> Pointers for your counsel, not claims: record-keeping and human oversight duties for high-risk AI under the EU AI Act, accountability and erasure under UK and EU GDPR, exit planning for financial firms under DORA, and public algorithm transparency registers. No product is certified for any of them.</p>
+      <p><b>Should we get it tested?</b> Yes, before relying on it. Commission an independent review of the product you pilot.</p></div></details>
+
+    <details class="honest reveal"><summary>Support and ownership</summary><div class="in">
+      <p><b>Who makes it.</b> Built by Kar and supplied by AI Native Solutions. MIT licence, holder Simon Gant. You may fork and run any of it yourself.</p>
+      <p><b>What exists today.</b> Public repositories and live pages. No support contract, service level or data-processing agreement exists yet.</p>
+      <p><b>Who to talk to.</b> To ask for a pilot or a conversation, start at <a href="https://www.ai-nativesolutions.com">ai-nativesolutions.com</a>. Questions about one product go to that product's repository.</p>
+      <p><b>Key-person risk.</b> One publisher builds all five. The MIT licence lets you keep running a fork if that publisher stops, but then support is yours.</p></div></details>
+
+    <details class="honest reveal"><summary>Risks, answered straight</summary><div class="in">
+      <p><b>Is it production-ready?</b> No. It is demo-ready and gated. No real-customer run exists for any of the five.</p>
+      <p><b>Has anything failed?</b> Yes, and it is shown. The Black Box's root-cause claim failed and stays red. The Auditor's first sealed run failed and was fixed and resealed. The Data Rights erasure claim is not run.</p>
+      <p><b>Do they work together?</b> Not automatically. See the limits above.</p>
+      <p><b>Is "provable" overselling?</b> It would be, if it meant "correct". It means: stated in advance, re-runnable by you, and shown when it fails.</p></div></details>
+
+    <details class="honest reveal"><summary>The case for the board</summary><div class="in">
+      <p><b>The risk.</b> Agents are being given money, data and authority faster than anyone can show what they did. Boards will be asked for proof.</p>
+      <p><b>The offer.</b> Not five finished products, but five that are cheap to try, open to inspect, re-runnable by someone outside, and honest about where they fall short.</p>
+      <p><b>The ask.</b> Approve a sandbox pilot of the one product that matches your biggest worry, on made-up data, judged on its own claims. Decide on the next after that.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="whitepaper">
+  <div class="wrap">
+    <p class="kline reveal">White paper</p>
+    <h2 class="claim reveal">Why "provable" <b>is the product.</b></h2>
+    <details class="honest reveal"><summary>Read the argument</summary><div class="in">
+      <p><b>The problem.</b> An organisation that lets an AI agent act must later answer five questions. What did it see and decide? Who was it, and what was it allowed to do? Can what it learned be undone? What happens if its supplier fails? Who outside the organisation has checked? Most answers today are a vendor's statement.</p>
+      <p><b>What proof means here.</b> Each product writes its claims and their pass marks down before it runs them, freezes its code with a hash seal, then makes one recorded run. CI makes that run again from the committed code and compares it byte for byte. The page re-derives every number in your browser.</p>
+      <p><b>Testing the tests.</b> A mutation gate plants bugs in each product's code, one at a time, and requires its tests to catch every one. Across the five, 2,028 planted bugs were all caught. This shows the tests have teeth. It does not show the product is right for your case.</p>
+      <p><b>Failure stays visible.</b> A claim that fails is kept in red, with its numbers. The Black Box failed its root-cause claim. The Auditor failed its first run on one claim, and both runs are kept. A product that shows its failures gives you a reason to believe its passes.</p>
+      <p><b>Five questions, five products.</b> Record, identity and authority, data rights, continuity, audit. Each answers one question and says what it leaves open.</p>
+      <p><b>What this is not.</b> It is not a certification, an insurance policy or a single system. It is five open tools whose claims you can check.</p>
+      <p><b>What comes next.</b> A shared evidence format so one record serves all five, real-customer pilots with the owner's written go-ahead, the erasure test, and independent review. Until those exist, treat every result as a result on invented data.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="walkthrough">
+  <div class="wrap">
+    <p class="kline reveal">Buyer walkthrough · simulated</p>
+    <h2 class="claim reveal">Six readers opened it cold. <b>This is what they found.</b></h2>
+    <p class="lede reveal">These are scripted readers, not customers. Each is a role with the questions that role asks first. The script reads the built page, follows every link and presses every button.</p>
+    <details class="honest reveal" open><summary>What each simulated reader asked, found and got fixed</summary><div class="in" id="walkBody">
+      <p><b>Simulated.</b> Scripted readers: a CEO, CFO, COO, CISO, DPO and regulator, with 34 questions between them. No customer took part, and no model played a reader (the local model was not running).</p>
+      <table class="tbl walk"><thead><tr><th>Round</th><th>Result</th><th>What was found, and what was done</th></tr></thead><tbody>
+      <tr><td><b>1 · cold read</b></td><td>32 of 34 answered</td><td>CEO: the page named the publisher but gave no way to reach it. CFO: nothing said that the estimator can show a loss. Both were gaps.</td></tr>
+      <tr><td><b>Fixed</b></td><td>2 changes</td><td>Added "Who to talk to", with a link, under Support and ownership. Added "The sums can come out negative" under Cost.</td></tr>
+      <tr><td><b>2 · cold read</b></td><td>34 of 34 answered</td><td>Every question has its answer on the page.</td></tr>
+      <tr><td><b>Links</b></td><td>6 of 6 return 200</td><td>The five product pages and the publisher's site, followed from the built page.</td></tr>
+      <tr><td><b>Buttons</b></td><td>all pressed</td><td>Pressed in a real browser: the recommender, the live-page check (5 of 5 reachable, each still quoting its figure and red), the estimator (a saving, a loss and an empty box), and the re-run (matches the committed run byte for byte). One gap: typing a comma, as in 1,000, was refused. It is now accepted.</td></tr>
+      </tbody></table>
+      <p><b>What stays open, by nature.</b> No price, because it is the supplier's to agree. No real-customer run. No shared runtime between the five. No independent review. The script checks the answer is on the page, not that it persuades. Real buyers may find gaps it cannot.</p>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Provable Agent Trust</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Verify or dissolve, shown.</div>
+  </div>
+</footer>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+ "v": "provable-agent-trust-seal/1",
+ "note": "every file that can change a result, frozen before the sealed run",
+ "files": {
+  "src/claims.mjs": "69018bf9324b7d8cedfd4fd75352db0baf96b41bd6265ed782fea1f2a23960bb",
+  "src/run.mjs": "4cddfc9fbd09158f52420bd7264fe930685ca211a115b59a6422ace29c7f4212",
+  "src/suite.mjs": "ff4d4f189f128ad59bca77e94a355e7ead3a3201a50bab11a93dacb60a80ebde",
+  "CLAIMS.md": "7d763820fe140c496a43fe326cfcaec48f09a9fe97ede8eef77b9fb1320a2dbe"
+ }
+}
