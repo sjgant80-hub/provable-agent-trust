@@ -103,6 +103,7 @@ const ready = (async () => {
   S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
   build();
   render();
+  $('saveResult').addEventListener('click', saveResult);
   $('recommend').addEventListener('click', recommend);
   Array.from(document.querySelectorAll('#needs input')).forEach((i) => i.addEventListener('change', recommend));
   $('driftBtn').addEventListener('click', checkLive);
@@ -114,3 +115,16 @@ const ready = (async () => {
   HOUSE.reveal(document); HOUSE.light(document);
 })();
 window.__build = { ready, S, render, rejudge, recommend, checkLive, work, example };
+
+// save what is on the glass, as it stands: every answer, and what the visitor typed
+function saveResult() {
+  const lines = [document.title, location.href.split('#')[0], new Date().toISOString(), ''];
+  for (const g of document.querySelectorAll('.glass')) {
+    lines.push(g.innerText.trim());
+    for (const el of g.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=password]),select,textarea')) if (el.value) lines.push((el.getAttribute('aria-label') || (el.labels && el.labels[0] && el.labels[0].innerText.split('\n')[0].trim()) || el.id) + ': ' + el.value);
+    lines.push('', '---', '');
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' }));
+  a.download = 'provable-agent-trust-result.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
